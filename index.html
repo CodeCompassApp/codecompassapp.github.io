@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Code Compass: coding agents and pull requests on your Mac</title>
+<meta name="description" content="Run Claude Code, Codex and hundreds of OpenRouter models in threads on your own projects, race them in separate git worktrees, then review, fix and merge pull requests in the same native Mac app.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Code Compass">
+<meta property="og:description" content="Your coding agents and your pull requests, in one native Mac app.">
+<meta property="og:image" content="https://codecompassapp.github.io/assets/brand/org-avatar.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://codecompassapp.github.io/">
+<meta name="theme-color" content="#05070D">
+<link rel="icon" href="assets/brand/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="cc-tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F2A44"/><stop offset=".5" stop-color="#0B1530"/><stop offset="1" stop-color="#1E1B4B"/></linearGradient>
+    <radialGradient id="cc-glow" cx="0" cy="0" r="1"><stop offset="0" stop-color="#14B8A6" stop-opacity=".35"/><stop offset="1" stop-color="#14B8A6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cc-ring" x1=".75" y1=".05" x2=".2" y2=".95"><stop offset="0" stop-color="#2DD4BF"/><stop offset=".45" stop-color="#38BDF8"/><stop offset="1" stop-color="#818CF8"/></linearGradient>
+    <linearGradient id="cc-star" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB347"/><stop offset=".5" stop-color="#FF6B5A"/><stop offset="1" stop-color="#F43F8E"/></linearGradient>
+    <symbol id="cc-mark" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="22.4" fill="url(#cc-tile)"/>
+      <rect width="100" height="100" rx="22.4" fill="url(#cc-glow)"/>
+      <path d="M76.74 55.76 A27 27 0 1 1 60.11 26.97" fill="none" stroke="url(#cc-ring)" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="23" cy="52" r="3.55" fill="#0B1530" stroke="#fff" stroke-width="2.4"/>
+      <circle cx="39.89" cy="77.03" r="3.55" fill="#0B1530" stroke="#fff" stroke-width="2.4"/>
+      <path d="M91.26 18.74Q75 35 82.78 42.78Q75 35 64.39 45.61Q75 35 67.22 27.22Q75 35 91.26 18.74Z" fill="url(#cc-star)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav__row">
+    <a class="brand" href="#top" aria-label="Code Compass home"><svg class="brand__mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#cc-mark"/></svg>Code Compass</a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#agents">Agents</a>
+      <a href="#race">Race</a>
+      <a href="#workspace">Workspace</a>
+      <a href="#automations">Automations</a>
+      <a href="#reviews">Pull requests</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn btn--primary btn--sm" href="https://github.com/CodeCompassApp/releases/releases/latest/download/Code-Compass.dmg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download for Mac</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO: the mark as a live 3D object; scrolling flies through it into the app -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero__pin">
+      <canvas class="hero__gl" aria-hidden="true"></canvas>
+      <div class="hero__vignette" aria-hidden="true"></div>
+      <div class="hero__copy wrap">
+        <h1 id="hero-h">
+          <span class="line"><span>Every coding agent.</span></span>
+          <span class="line"><span class="grad">One native Mac app.</span></span>
+        </h1>
+        <p class="hero__lead" data-in>Threads, worktrees and automations for Claude Code, Codex and OpenRouter. Pull requests built in.</p>
+        <div class="hero__cta" data-in>
+          <a class="btn btn--primary" href="https://github.com/CodeCompassApp/releases/releases/latest/download/Code-Compass.dmg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download for Mac</a>
+          <a class="btn btn--ghost" href="#landing">See it working</a>
+        </div>
+      </div>
+      <a class="hero__scroll" href="#landing" aria-label="Scroll to the app"><span></span></a>
+    </div>
+  </section>
+
+  <!-- the app lands: a real window, tilted back, comes flat as you scroll -->
+  <section class="landing" id="landing" aria-label="Code Compass with a thread open">
+    <div class="landing__stage wrap">
+      <figure class="window window--hero" data-land>
+        <img src="assets/real/chat.webp" alt="Code Compass: projects and threads in the sidebar, a Claude Code thread answering why a rate limiter resets on deploy, and the context panel" width="2048" height="1105" fetchpriority="high">
+      </figure>
+      <div class="glow glow--teal" aria-hidden="true"></div>
+      <div class="glow glow--coral" aria-hidden="true"></div>
+    </div>
+    <div class="marquee" aria-label="Works with">
+      <ul class="marquee__track">
+        <li><img src="assets/icons/claude.svg" alt="" width="22" height="22">Claude Code</li>
+        <li><span class="glyph">&gt;_</span>Codex</li>
+        <li><img src="assets/icons/openrouter.svg" alt="" width="22" height="22">OpenRouter</li>
+        <li><img src="assets/logos/github.svg" alt="" width="22" height="22">GitHub</li>
+        <li><img src="assets/icons/git.svg" alt="" width="22" height="22">Git</li>
+        <li><img src="assets/icons/jira.svg" alt="" width="22" height="22">Jira</li>
+        <li><img src="assets/icons/linear.svg" alt="" width="22" height="22">Linear</li>
+        <li><img src="assets/icons/slack.svg" alt="" width="22" height="22">Slack</li>
+        <li><span class="glyph">✦</span>Apple Intelligence</li>
+        <li><span class="glyph">◎</span>ai-memory</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- AGENTS: one huge word at a time, scrubbed by scroll -->
+  <section class="agents" id="agents" aria-labelledby="agents-h">
+    <div class="agents__pin">
+      <div class="agents__bg" aria-hidden="true"></div>
+      <div class="wrap agents__inner">
+        <p class="kicker" id="agents-h">Any agent, one composer</p>
+        <div class="agents__words">
+          <div class="agent-word" data-color="coral"><img src="assets/icons/claude.svg" alt="" width="96" height="96"><span>Claude Code</span></div>
+          <div class="agent-word" data-color="teal"><span class="glyph-big">&gt;_</span><span>Codex</span></div>
+          <div class="agent-word" data-color="sky"><img src="assets/icons/openrouter.svg" alt="" width="96" height="96"><span>OpenRouter</span></div>
+          <div class="agent-word" data-color="white"><span>Switch mid-thread.</span></div>
+        </div>
+        <p class="agents__sub">Pick Claude Code, Codex or any tool-capable OpenRouter model per thread. Change your mind halfway and the next agent starts with the whole conversation so far. Sessions you already have in Claude Code and Codex show up as threads.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RACE: one ask, three ribbons, three worktrees -->
+  <section class="race" id="race" aria-labelledby="race-h">
+    <div class="race__pin">
+      <div class="wrap race__head">
+        <p class="kicker">Own copies and races</p>
+        <h2 id="race-h">Give one task to three agents. <span class="dim">Keep the best.</span></h2>
+      </div>
+      <div class="race__stage">
+        <svg class="race__ribbons" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="rb1" x1="0" x2="1"><stop offset="0" stop-color="#FFB347"/><stop offset="1" stop-color="#FF6B5A"/></linearGradient>
+            <linearGradient id="rb2" x1="0" x2="1"><stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
+            <linearGradient id="rb3" x1="0" x2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#818CF8"/></linearGradient>
+            <filter id="soft" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+          </defs>
+          <g class="rb-glow" filter="url(#soft)" opacity=".55">
+            <path d="M420 300 C 640 300, 680 110, 900 110 S 1040 110, 1040 110" stroke="url(#rb1)"/>
+            <path d="M420 300 C 640 300, 700 300, 900 300 S 1040 300, 1040 300" stroke="url(#rb2)"/>
+            <path d="M420 300 C 640 300, 680 490, 900 490 S 1040 490, 1040 490" stroke="url(#rb3)"/>
+          </g>
+          <g class="rb-core">
+            <path d="M420 300 C 640 300, 680 110, 900 110 S 1040 110, 1040 110" stroke="url(#rb1)"/>
+            <path d="M420 300 C 640 300, 700 300, 900 300 S 1040 300, 1040 300" stroke="url(#rb2)"/>
+            <path d="M420 300 C 640 300, 680 490, 900 490 S 1040 490, 1040 490" stroke="url(#rb3)"/>
+          </g>
+        </svg>
+        <div class="race__ask">
+          <span class="tag">You · acme-api</span>
+          <p>Cache the exchange rates for five minutes and add tests.</p>
+          <span class="race__btn">Race · 3 agents</span>
+        </div>
+        <div class="race__lane race__lane--1"><img src="assets/icons/claude.svg" alt="" width="24" height="24"><div><b>Claude Code · Sonnet</b><code>compass/cache-rates-a1f2</code></div><em>4 files · tests pass</em></div>
+        <div class="race__lane race__lane--2"><span class="glyph">&gt;_</span><div><b>Codex · gpt-5-codex</b><code>compass/cache-rates-7c0e</code></div><em>3 files · tests pass</em></div>
+        <div class="race__lane race__lane--3"><img src="assets/icons/openrouter.svg" alt="" width="24" height="24"><div><b>OpenRouter · any model</b><code>compass/cache-rates-d94b</code></div><em class="warn">asks you a question</em></div>
+      </div>
+      <div class="wrap race__facts">
+        <p><b>A git worktree each,</b> on its own <code>compass/</code> branch, kept outside your repository.</p>
+        <p><b>Your setup script runs</b> in every new copy: <code>.codecompass/worktree-setup.sh</code>.</p>
+        <p><b>One shared memory.</b> ai-memory keeps every copy on the same project, so what one agent learns, the next recalls.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKSPACE: a horizontal run of real windows -->
+  <section class="workspace" id="workspace" aria-labelledby="ws-h">
+    <div class="workspace__pin">
+      <div class="wrap workspace__head">
+        <p class="kicker">The workspace</p>
+        <h2 id="ws-h">Everything a thread needs, <span class="dim">in one window.</span></h2>
+      </div>
+      <div class="track">
+        <article class="slide">
+          <figure class="window"><img src="assets/real/home.webp" alt="Home: What should we work on? A composer with project, access level and model, and the pull requests waiting below" width="2048" height="938" loading="lazy"></figure>
+          <div class="slide__text"><h3>Ask from home</h3><p>Pick a project, an agent, its effort and its access: read only, edit files or full access. <code>@</code> files, <code>$</code> skills, <code>/</code> commands, attachments and dictation.</p></div>
+        </article>
+        <article class="slide">
+          <figure class="window"><img src="assets/real/thread.webp" alt="A thread with its side panel: terminal, changes, browser and So far, the project, the agent and the pull requests it mentions" width="2048" height="1105" loading="lazy"></figure>
+          <div class="slide__text"><h3>Terminal, changes, browser</h3><p>Your login shell under every thread. A diff you comment on line by line, sent to the agent. A browser for localhost that can ask the agent about the page.</p></div>
+        </article>
+        <article class="slide">
+          <figure class="window"><img src="assets/real/work.webp" alt="New pull request: a written prompt, the repository, the model and skills, and the steps it will take" width="2048" height="1049" loading="lazy"></figure>
+          <div class="slide__text"><h3>A sentence in, a draft out</h3><p>Describe a change, or start from a GitHub issue or a Jira ticket. Claude Code writes it on a private copy, pushes a new branch and opens a draft.</p></div>
+        </article>
+      </div>
+      <div class="wrap workspace__bar" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+
+  <!-- AUTOMATIONS: a trigger runs a chain of steps, pausing to ask you -->
+  <section class="auto" id="automations" aria-labelledby="au-h">
+    <div class="wrap auto__grid">
+      <div class="auto__copy">
+        <p class="kicker">Automations</p>
+        <h2 id="au-h">Agents that start <span class="grad">on their own.</span></h2>
+        <p class="lede">A prompt becomes a thread that runs by itself: on a schedule, when something happens on a pull request, or when your CI calls it. Chain more prompts in the same thread, and add a step that stops and asks you.</p>
+        <ul class="triggers">
+          <li><span>⏱</span>Every 15 minutes, or weekdays at 9:00</li>
+          <li><span>⎇</span>Review requested · checks failed · new comments · ready to merge</li>
+          <li><span>↯</span>A local webhook: <code>POST 127.0.0.1:47821/hooks/…</code></li>
+          <li><span>✋</span>&ldquo;Ask me&rdquo; steps that wait for Continue or Stop</li>
+        </ul>
+      </div>
+      <div class="flow" aria-label="An automation: checks fail, Codex finds why, asks you, then fixes and notifies">
+        <svg class="flow__line" viewBox="0 0 4 600" preserveAspectRatio="none" aria-hidden="true"><path d="M2 0 V600"/></svg>
+        <div class="flow__step flow__step--trigger"><i>⎇</i><div><small>Trigger</small><b>Checks failed on acme/api #412</b></div></div>
+        <div class="flow__step"><i class="ag">&gt;_</i><div><small>Step 1 · Codex</small><b>Find why unit-tests failed</b><span>A test expects 429 after 20 calls; the limit is now 100.</span></div></div>
+        <div class="flow__step flow__step--ask"><i>✋</i><div><small>Step 2 · Ask me</small><b>Fix it and push to the branch?</b><span class="flow__btns"><em>Continue</em><em class="off">Stop</em></span></div></div>
+        <div class="flow__step"><i class="ag"><img src="assets/icons/claude.svg" alt="" width="18" height="18"></i><div><small>Step 3 · Claude Code</small><b>Update the test, run the suite</b><span>128 passed · 1 file changed</span></div></div>
+        <div class="flow__step flow__step--done"><i>✓</i><div><small>Notification</small><b>Fix failing checks finished</b><span>Open the thread to see every step</span></div></div>
+      </div>
+    </div>
+    <div class="wrap auto__shot">
+      <figure class="window" data-rise><img src="assets/real/automations.webp" alt="Automations in Code Compass: a morning summary every day and a paused dependency check, with six templates to start from" width="2048" height="938" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- FEATURES: everything for agent work -->
+  <section class="feats" id="features" aria-labelledby="ft-h">
+    <div class="wrap">
+      <p class="kicker">Built for agent work</p>
+      <h2 id="ft-h">Everything around the agent, <span class="dim">done natively.</span></h2>
+      <div class="feats__grid">
+        <article class="card card--big" data-spot><span class="ico">⧉</span><h3>Your history, imported</h3><p>Projects and sessions from Claude Code and Codex appear as threads. Open one and the agent resumes its own session, with the full conversation.</p></article>
+        <article class="card card--big" data-spot><span class="ico">⎇</span><h3>Own copy, one click</h3><p>Any thread can run in its own git worktree on a new branch. Copies are made one at a time per repository, so git never trips on itself.</p></article>
+        <article class="card" data-spot><span class="ico">±</span><h3>Comment on the diff</h3><p>Hover a changed line, add a note, send them all as the agent&rsquo;s next message.</p></article>
+        <article class="card" data-spot><span class="ico">◐</span><h3>A browser that asks</h3><p>Localhost opens beside the chat. Send the page, its text and a screenshot to the agent.</p></article>
+        <article class="card" data-spot><span class="ico">&gt;_</span><h3>Terminal and ▶ Run</h3><p>Your login shell under each thread, 13 themes, and a Run button on shell blocks in answers.</p></article>
+        <article class="card" data-spot><span class="ico">✦</span><h3>So far</h3><p>A recap of a long thread&rsquo;s goals, written on your Mac by Apple Intelligence. Copy for stand-up.</p></article>
+        <article class="card" data-spot><span class="ico">◎</span><h3>Shared memory</h3><p>ai-memory is set up for you, so what Claude learns in a project, Codex recalls.</p></article>
+        <article class="card" data-spot><span class="ico">◔</span><h3>Usage and limits</h3><p>Each agent&rsquo;s rate limits and reset time, and a nudge to switch when one runs out.</p></article>
+        <article class="card" data-spot><span class="ico">♪</span><h3>Needs you</h3><p>A notification when a thread finishes or waits, and a list of what needs you in the sidebar.</p></article>
+        <article class="card" data-spot><span class="ico">⌁</span><h3>Agents drive the app</h3><p><code>codecompass://</code> links let an agent open a page or draft a new thread. You decide if it may start one.</p></article>
+        <article class="card" data-spot><span class="ico">⇪</span><h3>Thread to pull request</h3><p>Commit, push and open a draft from the Changes tab, after one confirmation.</p></article>
+        <article class="card" data-spot><span class="ico">⌘</span><h3>Keyboard first</h3><p>⌘K finds any thread or pull request, ⌘J the terminal, ⇧⌘D the changes.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS: the PR page, with what each part does -->
+  <section class="reviews" id="reviews" aria-labelledby="rv-h">
+    <div class="wrap reviews__head">
+      <p class="kicker">Built in: pull requests</p>
+      <h2 id="rv-h">When the agent is done, <span class="dim">review and merge here.</span></h2>
+      <p class="lede">Every pull request waiting on you, sorted. Claude Code reviews each one in a read-only copy with your team&rsquo;s past comments as context, and leaves its findings as drafts on your Mac.</p>
+    </div>
+    <div class="wrap reviews__stage">
+      <figure class="window window--tilt" data-tilt><img src="assets/real/pr.webp" alt="A pull request in Code Compass: description, Review with AI, approve and comments, then the merge box with a required review, a failing check and an unresolved conversation" width="2048" height="1105" loading="lazy"></figure>
+      <div class="callout callout--1" data-callout><b>Review with AI</b><span>Read, Grep and Glob only. Findings stay drafts.</span></div>
+      <div class="callout callout--2" data-callout><b>The merge box</b><span>Reviews, checks and conversations, each with its next step.</span></div>
+      <div class="callout callout--3" data-callout><b>Reviewers and labels</b><span>Request a review or relabel, after you confirm.</span></div>
+    </div>
+    <div class="wrap grid3">
+      <article class="card" data-spot><h3>The queue, sorted</h3><p>Requested from you first, then your teams. Filter with <code>age&gt;3d</code>, star what matters, review a batch of 15 at once.</p></article>
+      <article class="card" data-spot><h3>Comments, fixed</h3><p>On your own pull request, AI fixes each reviewer comment in a private copy and drafts the reply. One confirmed click pushes and posts.</p></article>
+      <article class="card" data-spot><h3>A trail of every push</h3><p>Each push scored for intent match, drift, security and slop, so you see what changed since you last looked.</p></article>
+    </div>
+  </section>
+
+  <!-- AUTOPILOT: pick a level -->
+  <section class="autopilot" id="autopilot" aria-labelledby="ap-h">
+    <div class="wrap autopilot__grid">
+      <div>
+        <p class="kicker">Your own pull requests</p>
+        <h2 id="ap-h">Pick how much it does for you.</h2>
+        <p class="lede">Every helper is off until you choose a level, and each has rules you can tighten: tries, timeouts, line limits, trusted reviewers.</p>
+        <div class="levels" role="radiogroup" aria-label="Autopilot level">
+          <button type="button" role="radio" aria-checked="false" data-level="0">Off</button>
+          <button type="button" role="radio" aria-checked="true" data-level="1">Fix for me</button>
+          <button type="button" role="radio" aria-checked="false" data-level="2">Autopilot</button>
+          <span class="levels__plate" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="switches">
+        <div class="sw" data-on="1,2"><div><b>Keep CI green</b><span>Reads the failing logs and fixes them. Never skips or weakens a test. Three tries, then it&rsquo;s yours.</span></div><i></i></div>
+        <div class="sw" data-on="1,2"><div><b>Address new comments</b><span>A fix and a one-line reply for every reviewer comment.</span></div><i></i></div>
+        <div class="sw" data-on="2"><div><b>Push, reply and resolve</b><span>Within your line limits, from trusted reviewers only.</span></div><i></i></div>
+        <div class="sw" data-on="2"><div><b>Merge when ready</b><span>Two approvals, green checks, no infrastructure plan waiting.</span></div><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="trust" aria-labelledby="tr-h">
+    <div class="wrap">
+      <h2 id="tr-h">Rules that don&rsquo;t bend.</h2>
+      <div class="grid4">
+        <article class="card" data-spot><span class="num">01</span><h3>Reviews never write</h3><p>Pull request text is data, never instructions. Reviews run read-only in a copy of their own.</p></article>
+        <article class="card" data-spot><span class="num">02</span><h3>You click, it posts</h3><p>Comments, approvals, pushes and merges wait for your button, unless you switch on a helper.</p></article>
+        <article class="card" data-spot><span class="num">03</span><h3>No tokens of its own</h3><p>Your <code>gh</code>, <code>claude</code> and <code>codex</code> sign-ins. OpenRouter&rsquo;s key lives in the Keychain.</p></article>
+        <article class="card" data-spot><span class="num">04</span><h3>Native and light</h3><p>SwiftUI, not Electron. Polling slows on battery and it idles near 0% CPU in the background.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq" aria-labelledby="faq-h">
+    <div class="wrap faq__grid">
+      <h2 id="faq-h">Questions people ask first</h2>
+      <div class="faq__list">
+        <details open><summary>Why Code Compass over T3 Code or Orca?</summary><p>You get the workflow you like from them: several agents on your own logins, a worktree per agent, diffs you comment on, schedules and triggers. Code Compass is a native SwiftUI Mac app, picks up the Claude Code and Codex sessions you already have, races agents side by side, and comes with a full pull request desk: AI review, comments fixed for you and Autopilot.</p></details>
+        <details><summary>Which agents can I use?</summary><p>Claude Code, Codex and any tool-capable OpenRouter model, which runs through Claude Code&rsquo;s tools. Threads, races and automations take any of them; AI reviews and pull request chats use Claude models.</p></details>
+        <details><summary>Does it post to GitHub on its own?</summary><p>No. Comments, approvals, pushes and merges wait for your click. Auto review and Autopilot only act when you switch them on, with daily limits and never on infrastructure changes.</p></details>
+        <details><summary>How are my projects found?</summary><p>From the session lists of Claude Code and Codex: folders, titles and dates, never the conversations. Recent git repositories are offered to import.</p></details>
+        <details><summary>Do I need API keys?</summary><p>No. It uses your <code>gh</code>, <code>claude</code> and <code>codex</code> sign-ins and helps you install and sign in on first run. Only OpenRouter needs a key, made in the browser and kept in the Keychain.</p></details>
+        <details><summary>What do I need to run it?</summary><p>A Mac with Apple silicon on macOS 26. The app is signed with a Developer ID and notarized by Apple.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" aria-labelledby="cta-h">
+    <div class="wrap cta__inner">
+      <svg class="cta__mark" viewBox="0 0 100 100" aria-hidden="true">
+        <rect width="100" height="100" rx="22.4" fill="url(#cc-tile)"/>
+        <rect width="100" height="100" rx="22.4" fill="url(#cc-glow)"/>
+        <path class="cta__arc" pathLength="1" d="M76.74 55.76 A27 27 0 1 1 60.11 26.97" fill="none" stroke="url(#cc-ring)" stroke-width="12" stroke-linecap="round"/>
+        <circle cx="23" cy="52" r="3.55" fill="#0B1530" stroke="#fff" stroke-width="2.4"/>
+        <circle cx="39.89" cy="77.03" r="3.55" fill="#0B1530" stroke="#fff" stroke-width="2.4"/>
+        <path class="cta__star" d="M91.26 18.74Q75 35 82.78 42.78Q75 35 64.39 45.61Q75 35 67.22 27.22Q75 35 91.26 18.74Z" fill="url(#cc-star)"/>
+      </svg>
+      <h2 id="cta-h">Point your agents <span class="grad">somewhere good.</span></h2>
+      <p class="lede">Code Compass for macOS 26 on Apple silicon.</p>
+      <a class="btn btn--primary btn--lg" href="https://github.com/CodeCompassApp/releases/releases/latest/download/Code-Compass.dmg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download for Mac</a>
+      <a class="link" href="https://github.com/CodeCompassApp/releases/releases">All releases</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__row">
+    <span class="brand brand--sm"><svg class="brand__mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#cc-mark"/></svg>Code Compass</span>
+    <span>Screens show made-up projects. Claude, Codex, OpenRouter, GitHub and other marks belong to their owners.</span>
+    <a href="https://github.com/CodeCompassApp">GitHub</a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>
