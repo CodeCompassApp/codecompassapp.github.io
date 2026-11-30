@@ -27,7 +27,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click
 requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add("ready")));
 
 /* ---------- the hero scene ---------- */
-const heroState = { p: 0 };
+const heroState = { p: 0, tone: 0 };
 (function heroScene() {
   const canvas = document.querySelector(".hero__gl");
   let renderer;
@@ -142,6 +142,14 @@ const heroState = { p: 0 };
   const coreGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x2dd4bf, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: .22 }));
   coreGlow.scale.set(14, 14, 1); coreGlow.position.z = -2;
   mark.add(coreGlow);
+  // each hero slide tints the light around the mark and turns it a little (agents · teams · auto review · bubbles)
+  const tones = [
+    { core: 0x2dd4bf, star: 0xff7a55, turn: 0 },
+    { core: 0x38bdf8, star: 0x818cf8, turn: .55 },
+    { core: 0xffb347, star: 0xff6b5a, turn: -.5 },
+    { core: 0xf43f8e, star: 0xffb347, turn: .95 },
+  ].map(t => ({ core: new THREE.Color(t.core), star: new THREE.Color(t.star), turn: t.turn }));
+  let turn = 0;
 
   // git branches: streams of light flowing past, with commits on them
   const palette = [0x2dd4bf, 0x38bdf8, 0x818cf8, 0x2dd4bf, 0x38bdf8, 0xff6b5a];
@@ -226,8 +234,12 @@ const heroState = { p: 0 };
     starHolder.scale.setScalar(Math.max(.0001, intro.star) * (1 + Math.sin(t * 2.2) * .03));
     star.rotation.z = (1 - intro.star) * -1.6 + Math.sin(t * .6) * .08;
     starGlow.material.opacity = .65 + Math.sin(t * 2.2) * .15;
+    const tone = tones[heroState.tone] || tones[0];
+    coreGlow.material.color.lerp(tone.core, .035); starGlow.material.color.lerp(tone.star, .035);
+    coreGlow.material.opacity = .26;
+    turn += (tone.turn - turn) * .03;
 
-    mark.rotation.y = cur.x * .55 + Math.sin(t * .35) * .12 + p * 1.1;
+    mark.rotation.y = cur.x * .55 + Math.sin(t * .35) * .12 + p * 1.1 + turn;
     mark.rotation.x = cur.y * .35 + Math.cos(t * .3) * .05;
     mark.rotation.z = p * .5;
     const glide = Math.min(1, p * 1.8), ease = glide * glide * (3 - 2 * glide);
@@ -388,4 +400,45 @@ addEventListener("load", () => hasGsap && ScrollTrigger.refresh());
     badge.querySelector("[data-stars-n]").textContent = label;
     badge.hidden = false;
   } catch { /* offline or rate-limited: the badge stays hidden */ }
+})();
+
+/* ---------- hero carousel: auto-advances, pauses on hover, on its button, off screen and with reduced motion ---------- */
+(function heroCarousel() {
+  const box = document.querySelector(".hcar"), nav = document.querySelector(".hcar__nav");
+  if (!box || !nav) return;
+  const slides = [...box.querySelectorAll(".hs")], tabs = [...nav.querySelectorAll('[role="tab"]')];
+  const pauseBtn = nav.querySelector(".hcar__pause");
+  let cur = 0, userPaused = reduce, hover = false, away = false;
+  const setPaused = () => nav.classList.toggle("is-paused", userPaused || hover || away);
+  function go(i) {
+    if (i === cur) return;
+    const old = slides[cur];
+    old.classList.remove("is-on"); old.classList.add("is-out"); old.setAttribute("aria-hidden", "true");
+    setTimeout(() => old.classList.remove("is-out"), 750);
+    cur = (i + slides.length) % slides.length;
+    slides[cur].classList.add("is-on"); slides[cur].removeAttribute("aria-hidden");
+    tabs.forEach((t, k) => {
+      t.classList.remove("is-on"); t.setAttribute("aria-selected", "false");
+      t.classList.toggle("is-done", k < cur);
+    });
+    void tabs[cur].offsetWidth; // restart the progress bar
+    tabs[cur].classList.add("is-on"); tabs[cur].setAttribute("aria-selected", "true");
+    heroState.tone = +slides[cur].dataset.tone;
+  }
+  tabs.forEach((t, k) => {
+    t.addEventListener("click", () => go(k));
+    t.querySelector("i").addEventListener("animationend", () => { if (t.classList.contains("is-on")) go(cur + 1); });
+  });
+  pauseBtn.addEventListener("click", () => {
+    userPaused = !userPaused;
+    pauseBtn.setAttribute("aria-pressed", String(userPaused));
+    pauseBtn.setAttribute("aria-label", userPaused ? "Play the slides" : "Pause the slides");
+    setPaused();
+  });
+  const copy = document.querySelector(".hero__copy");
+  copy.addEventListener("pointerenter", () => { hover = true; setPaused(); });
+  copy.addEventListener("pointerleave", () => { hover = false; setPaused(); });
+  addEventListener("scroll", () => { const a = scrollY > innerHeight * .4; if (a !== away) { away = a; setPaused(); } }, { passive: true });
+  if (reduce) { pauseBtn.setAttribute("aria-pressed", "true"); pauseBtn.setAttribute("aria-label", "Play the slides"); }
+  setPaused();
 })();

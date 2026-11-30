@@ -67,14 +67,40 @@
           <span>Open source · Apache 2.0</span>
           <span class="oss__stars" data-stars hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .8l2.2 4.6 5 .7-3.6 3.5.9 5L8 12.3 3.5 14.6l.9-5L.8 6.1l5-.7z"/></svg><b data-stars-n></b> GitHub stars</span>
         </a>
-        <h1 id="hero-h">
-          <span class="line"><span>Every coding agent.</span></span>
-          <span class="line"><span class="grad">One native Mac app.</span></span>
-        </h1>
-        <p class="hero__lead" data-in>Threads, worktrees and automations for Claude Code, Codex and OpenRouter. Pull requests built in.</p>
+        <div class="hcar" aria-roledescription="carousel" aria-label="What Code Compass does">
+          <div class="hcar__slides">
+            <div class="hs is-on" data-tone="0" role="group" aria-roledescription="slide" aria-label="1 of 4">
+              <p class="hs__kicker">For agent development</p>
+              <h1 class="hs__title" id="hero-h"><span class="line"><span>Every coding agent.</span></span><span class="line"><span class="grad">One native Mac app.</span></span></h1>
+              <p class="hero__lead">Threads, worktrees and automations for Claude Code, Codex and OpenRouter, side by side on your own projects.</p>
+            </div>
+            <div class="hs" data-tone="1" role="group" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true">
+              <p class="hs__kicker">For teams that review closely</p>
+              <h2 class="hs__title"><span class="line"><span>Pull requests,</span></span><span class="line"><span class="grad grad--sky">reviewed properly.</span></span></h2>
+              <p class="hero__lead">Your review queue sorted by who asked whom, every check, comment and branch rule on one page, and nothing posted until you click.</p>
+            </div>
+            <div class="hs" data-tone="2" role="group" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true">
+              <p class="hs__kicker">Auto review</p>
+              <h2 class="hs__title"><span class="line"><span>A first look,</span></span><span class="line"><span class="grad grad--warm">before you look.</span></span></h2>
+              <p class="hero__lead">Claude Code reviews new pull requests as they arrive, three at a time. Findings stay drafts for you to post, within a daily cap you set.</p>
+            </div>
+            <div class="hs" data-tone="3" role="group" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true">
+              <p class="hs__kicker">Edge bubbles</p>
+              <h2 class="hs__title"><span class="line"><span>Pull requests</span></span><span class="line"><span class="grad grad--pink">that find you.</span></span></h2>
+              <p class="hero__lead">Bubbles at the edge of your screen show who is waiting on you, over any app. Hover to reply, click to approve or merge.</p>
+            </div>
+          </div>
+        </div>
         <div class="hero__cta" data-in>
           <a class="btn btn--primary" href="https://github.com/CodeCompassApp/releases/releases/latest/download/Code-Compass.dmg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download for Mac</a>
           <a class="btn btn--ghost" href="#landing">See it working</a>
+        </div>
+        <div class="hcar__nav" data-in role="tablist" aria-label="Slides">
+          <button type="button" role="tab" class="is-on" aria-selected="true"><span>Agents</span><i></i></button>
+          <button type="button" role="tab" aria-selected="false"><span>Team reviews</span><i></i></button>
+          <button type="button" role="tab" aria-selected="false"><span>Auto review</span><i></i></button>
+          <button type="button" role="tab" aria-selected="false"><span>Bubbles</span><i></i></button>
+          <button type="button" class="hcar__pause" aria-label="Pause the slides" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="p" d="M5 3.5v9M11 3.5v9"/><path class="g" d="M5 3.2v9.6L12.6 8z"/></svg></button>
         </div>
       </div>
       <a class="hero__scroll" href="#landing" aria-label="Scroll to the app"><span></span></a>
