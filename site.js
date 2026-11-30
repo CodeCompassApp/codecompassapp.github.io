@@ -373,3 +373,19 @@ new IntersectionObserver(([e], o) => { if (e.isIntersecting) { e.target.classLis
   .observe(document.querySelector(".cta"));
 
 addEventListener("load", () => hasGsap && ScrollTrigger.refresh());
+
+/* ---------- GitHub stars: shown only from 300 stars on (asked for), rounded like "1.2k+" ---------- */
+(async function stars() {
+  const MIN = 300;
+  const badge = document.querySelector("[data-stars]");
+  if (!badge) return;
+  try {
+    const r = await fetch("https://api.github.com/repos/CodeCompassApp/code-compass", { headers: { Accept: "application/vnd.github+json" } });
+    if (!r.ok) return;
+    const n = (await r.json()).stargazers_count;
+    if (!(n >= MIN)) return;
+    const label = n >= 10000 ? Math.floor(n / 1000) + "k+" : n >= 1000 ? (Math.floor(n / 100) / 10).toString().replace(/\.0$/, "") + "k+" : String(n);
+    badge.querySelector("[data-stars-n]").textContent = label;
+    badge.hidden = false;
+  } catch { /* offline or rate-limited: the badge stays hidden */ }
+})();

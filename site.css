@@ -346,3 +346,14 @@ h1 .line > span { display: inline-block; }
 .feats .card:nth-child(4n) .ico { color: var(--indigo); background: rgba(129,140,248,.1); border-color: rgba(129,140,248,.28); }
 @media (max-width: 1024px) { .auto__grid { grid-template-columns: 1fr; gap: 56px; } .feats__grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .feats__grid { grid-template-columns: 1fr; } .feats .card--big { grid-column: auto; } }
+
+/* open source + live star count (shown from 300 stars) */
+.oss { display: inline-flex; align-items: center; gap: 12px; height: 38px; padding: 0 14px 0 12px; margin-bottom: 26px; border-radius: 999px;
+  background: rgba(10, 15, 28, .62); border: 1px solid rgba(244,246,251,.16); backdrop-filter: blur(12px); font-size: 14px; font-weight: 500; color: #E6ECF5;
+  transition: border-color 150ms ease, transform 160ms var(--ease-out); }
+.oss:hover { border-color: rgba(244,246,251,.4); } .oss:active { transform: scale(.97); }
+.oss > svg { width: 17px; height: 17px; }
+.oss__stars { display: inline-flex; align-items: center; gap: 6px; padding-left: 12px; border-left: 1px solid rgba(244,246,251,.18); color: var(--muted); font-weight: 400; }
+.oss__stars svg { width: 15px; height: 15px; color: #F5B83D; }
+.oss__stars b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.oss__stars[hidden] { display: none; }
