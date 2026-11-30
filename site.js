@@ -59,18 +59,20 @@ const heroState = { p: 0, tone: 0 };
       if (f < 1./3.) return mix(a, b, f*3.);
       if (f < 2./3.) return mix(b, c, (f-1./3.)*3.);
       return mix(c, a, (f-2./3.)*3.); }`;
+  const dim = { value: 1 };
   const ringMat = new THREE.ShaderMaterial({
+    uniforms: { uDim: dim },
     vertexShader: `varying vec3 vN; varying vec3 vP; varying vec3 vV;
       void main(){ vP = position; vN = normalize(normalMatrix * normal);
         vec4 mv = modelViewMatrix * vec4(position,1.); vV = -mv.xyz; gl_Position = projectionMatrix * mv; }`,
-    fragmentShader: `varying vec3 vN; varying vec3 vP; varying vec3 vV; ${gradGLSL}
+    fragmentShader: `varying vec3 vN; varying vec3 vP; varying vec3 vV; uniform float uDim; ${gradGLSL}
       void main(){ vec3 base = grad(atan(vP.x, vP.y) / 6.28318);
         vec3 n = normalize(vN), v = normalize(vV), l = normalize(vec3(-.45,.65,.8));
         float diff = max(dot(n,l), 0.);
         float fres = pow(1. - max(dot(n,v), 0.), 2.4);
         float spec = pow(max(dot(reflect(-l,n), v), 0.), 28.);
         vec3 col = base * (.38 + .8*diff) + base * fres * 1.6 + vec3(spec) * .55;
-        gl_FragColor = vec4(col, 1.); }`,
+        gl_FragColor = vec4(col * uDim, 1.); }`,
   });
   const tube = new THREE.TubeGeometry(arc, 260, TUBE, 40, false);
   const ring = new THREE.Mesh(tube, ringMat);
@@ -89,8 +91,8 @@ const heroState = { p: 0, tone: 0 };
         vec4 mv = modelViewMatrix * vec4(position,1.); vV = -mv.xyz; gl_Position = projectionMatrix * mv; }`,
     fragmentShader: `varying vec3 vN; varying vec3 vP; varying vec3 vV; uniform float uI; ${gradGLSL}
       void main(){ float d = abs(dot(normalize(vN), normalize(vV)));
-        gl_FragColor = vec4(grad(atan(vP.x, vP.y)/6.28318) * pow(d, 2.2) * uI, 1.); }`,
-    uniforms: { uI: { value: 0.55 } },
+        gl_FragColor = vec4(grad(atan(vP.x, vP.y)/6.28318) * pow(d, 2.2) * uI * uDim, 1.); }`,
+    uniforms: { uI: { value: 0.55 }, uDim: dim },
   });
   const halo = new THREE.Mesh(new THREE.TubeGeometry(arc, 160, TUBE * 2.3, 24, false), haloMat);
   mark.add(halo);
@@ -116,12 +118,13 @@ const heroState = { p: 0, tone: 0 };
   const starGeo = new THREE.ExtrudeGeometry(shape, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.04, bevelSegments: 3, curveSegments: 24 });
   starGeo.translate(0, 0, -0.11);
   const starMat = new THREE.ShaderMaterial({
+    uniforms: { uDim: dim },
     vertexShader: `varying vec3 vP; varying vec3 vN; void main(){ vP = position; vN = normalize(normalMatrix*normal); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-    fragmentShader: `varying vec3 vP; varying vec3 vN;
+    fragmentShader: `varying vec3 vP; varying vec3 vN; uniform float uDim;
       void main(){ float f = clamp(.5 - (vP.x + vP.y) / 3.2, 0., 1.);
         vec3 c = f < .5 ? mix(vec3(1.,.70,.28), vec3(1.,.42,.35), f*2.) : mix(vec3(1.,.42,.35), vec3(.96,.25,.56), (f-.5)*2.);
         float lit = .75 + .45 * max(dot(normalize(vN), normalize(vec3(-.3,.5,.9))), 0.);
-        gl_FragColor = vec4(c * lit * 1.15, 1.); }`,
+        gl_FragColor = vec4(c * lit * 1.15 * uDim, 1.); }`,
   });
   const star = new THREE.Mesh(starGeo, starMat);
   const starHolder = new THREE.Group();
@@ -144,12 +147,12 @@ const heroState = { p: 0, tone: 0 };
   mark.add(coreGlow);
   // each hero slide tints the light around the mark and turns it a little (agents · teams · auto review · bubbles)
   const tones = [
-    { core: 0x2dd4bf, star: 0xff7a55, turn: 0 },
-    { core: 0x38bdf8, star: 0x818cf8, turn: .55 },
-    { core: 0xffb347, star: 0xff6b5a, turn: -.5 },
-    { core: 0xf43f8e, star: 0xffb347, turn: .95 },
-  ].map(t => ({ core: new THREE.Color(t.core), star: new THREE.Color(t.star), turn: t.turn }));
-  let turn = 0;
+    { core: 0x2dd4bf, star: 0xff7a55, turn: 0, fog: .028, away: 0 },
+    { core: 0x38bdf8, star: 0x818cf8, turn: .55, fog: .13, away: 1 },
+    { core: 0xffb347, star: 0xff6b5a, turn: -.5, fog: .13, away: 1 },
+    { core: 0xf43f8e, star: 0xffb347, turn: .95, fog: .13, away: 1 },
+  ].map(t => ({ ...t, core: new THREE.Color(t.core), star: new THREE.Color(t.star) }));
+  let turn = 0, away = 0;
 
   // git branches: streams of light flowing past, with commits on them
   const palette = [0x2dd4bf, 0x38bdf8, 0x818cf8, 0x2dd4bf, 0x38bdf8, 0xff6b5a];
@@ -230,7 +233,6 @@ const heroState = { p: 0, tone: 0 };
     ring.geometry.setDrawRange(0, Math.floor(total * intro.draw / 3) * 3);
     capA.visible = intro.draw > .01; capB.visible = intro.draw > .99;
     halo.material.uniforms.uI.value = .55 * intro.draw;
-    nodes.visible = intro.draw > .5;
     starHolder.scale.setScalar(Math.max(.0001, intro.star) * (1 + Math.sin(t * 2.2) * .03));
     star.rotation.z = (1 - intro.star) * -1.6 + Math.sin(t * .6) * .08;
     starGlow.material.opacity = .65 + Math.sin(t * 2.2) * .15;
@@ -238,12 +240,19 @@ const heroState = { p: 0, tone: 0 };
     coreGlow.material.color.lerp(tone.core, .035); starGlow.material.color.lerp(tone.star, .035);
     coreGlow.material.opacity = .26;
     turn += (tone.turn - turn) * .03;
+    away += (tone.away - away) * .035;
+    scene.fog.density += (tone.fog - scene.fog.density) * .035;
 
     mark.rotation.y = cur.x * .55 + Math.sin(t * .35) * .12 + p * 1.1 + turn;
     mark.rotation.x = cur.y * .35 + Math.cos(t * .3) * .05;
     mark.rotation.z = p * .5;
     const glide = Math.min(1, p * 1.8), ease = glide * glide * (3 - 2 * glide);
-    mark.position.x = markBase.x * (1 - ease); mark.position.y = markBase.y * (1 - ease);
+    // on the other slides the mark sinks back, centred, into the fog behind their pictures
+    mark.position.x = markBase.x * (1 - ease) * (1 - away); mark.position.y = markBase.y * (1 - ease) * (1 - away) + away * .4;
+    mark.position.z = -10 * away;
+    dim.value = 1 - .82 * away;
+    nodes.visible = intro.draw > .5 && away < .5;
+    starGlow.material.opacity *= 1 - .8 * away; coreGlow.material.opacity = .26 * (1 - .6 * away);
 
     // scroll: fly through the C
     camera.position.z = 12 - p * 13.5;
@@ -402,12 +411,66 @@ addEventListener("load", () => hasGsap && ScrollTrigger.refresh());
   } catch { /* offline or rate-limited: the badge stays hidden */ }
 })();
 
+/* ---------- hero slide visuals: the review lanes and the bubbles run only while their slide shows ---------- */
+const heroVisuals = (function () {
+  const lanes = { next: document.querySelector('[data-lane="next"]'), live: document.querySelector('[data-lane="live"]'), done: document.querySelector('[data-lane="done"]') };
+  const pool = [
+    ["Rate limiting for payments", "acme/api #412"], ["Fix the flaky checkout test", "acme/web #88"], ["Dark mode for settings", "globex/mobile #7"],
+    ["Ledger migration PAY-123", "acme/api #405"], ["Bump the SDK to 7.12", "acme/web #91"], ["Retry settle jobs", "acme/api #398"],
+    ["New region for EU traffic", "acme/infra #52"], ["Release notes 2.4", "globex/docs #19"],
+  ];
+  const results = ['<em class="find">2 findings · drafts</em>', '<em class="ok">Clean</em>', '<em class="find">1 finding · draft</em>', '<em class="ok">Clean</em>'];
+  let n = 0, r = 0, timer = 0, bubTimer = 0;
+  const card = (state) => {
+    const [t, sub] = pool[n++ % pool.length];
+    const el = document.createElement("div"); el.className = "lc";
+    el.innerHTML = `<b>${t}</b><small>${sub}</small>`;
+    if (state === "live") live(el);
+    if (state === "done") el.insertAdjacentHTML("beforeend", results[r++ % results.length]);
+    return el;
+  };
+  const live = el => el.insertAdjacentHTML("beforeend", '<span class="bar"><i></i></span><span class="scan"></span>');
+  function reset() {
+    Object.values(lanes).forEach(l => l.innerHTML = "");
+    for (let i = 0; i < 3; i++) lanes.next.append(card("next"));
+    for (let i = 0; i < 2; i++) lanes.live.append(card("live"));
+    for (let i = 0; i < 2; i++) lanes.done.append(card("done"));
+  }
+  // FLIP: remember where every card was, move it in the DOM, then animate from the old place to the new one
+  function step() {
+    const all = [...document.querySelectorAll(".lc")], first = new Map(all.map(e => [e, e.getBoundingClientRect()]));
+    const finished = lanes.live.firstElementChild, started = lanes.next.firstElementChild;
+    finished.querySelectorAll(".bar,.scan").forEach(x => x.remove());
+    finished.insertAdjacentHTML("beforeend", results[r++ % results.length]);
+    lanes.done.prepend(finished);
+    while (lanes.done.children.length > 3) lanes.done.lastElementChild.remove();
+    live(started); lanes.live.append(started);
+    const fresh = card("next"); lanes.next.append(fresh);
+    for (const el of document.querySelectorAll(".lc")) {
+      const a = first.get(el), b = el.getBoundingClientRect();
+      const from = a ? `translate(${a.left - b.left}px, ${a.top - b.top}px)` : "translateY(16px)";
+      el.animate([{ transform: from, opacity: a ? 1 : 0 }, { transform: "none", opacity: 1 }], { duration: 700, easing: "cubic-bezier(.23,1,.32,1)" });
+    }
+  }
+  const bubs = [...document.querySelectorAll(".bub")]; let b = 0;
+  function hop() { const el = bubs[b++ % bubs.length]; el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); }
+  return {
+    show(i) {
+      clearInterval(timer); clearInterval(bubTimer);
+      if (reduce) { if (i === 2) reset(); return; }
+      if (i === 2) { reset(); timer = setInterval(step, 2000); }
+      if (i === 3) { bubTimer = setInterval(hop, 1500); }
+    },
+  };
+})();
+
 /* ---------- hero carousel: auto-advances, pauses on hover, on its button, off screen and with reduced motion ---------- */
 (function heroCarousel() {
   const box = document.querySelector(".hcar"), nav = document.querySelector(".hcar__nav");
   if (!box || !nav) return;
   const slides = [...box.querySelectorAll(".hs")], tabs = [...nav.querySelectorAll('[role="tab"]')];
   const pauseBtn = nav.querySelector(".hcar__pause");
+  const copy = document.querySelector(".hero__copy");
   let cur = 0, userPaused = reduce, hover = false, away = false;
   const setPaused = () => nav.classList.toggle("is-paused", userPaused || hover || away);
   function go(i) {
@@ -424,6 +487,13 @@ addEventListener("load", () => hasGsap && ScrollTrigger.refresh());
     void tabs[cur].offsetWidth; // restart the progress bar
     tabs[cur].classList.add("is-on"); tabs[cur].setAttribute("aria-selected", "true");
     heroState.tone = +slides[cur].dataset.tone;
+    document.querySelectorAll(".hv").forEach(v => v.classList.toggle("is-on", +v.dataset.v === cur));
+    const right = slides[cur].dataset.pos === "right";
+    if (right !== copy.classList.contains("is-right")) {
+      copy.classList.add("is-swapping");
+      setTimeout(() => { copy.classList.toggle("is-right", right); copy.classList.remove("is-swapping"); }, 320);
+    }
+    heroVisuals.show(cur);
   }
   tabs.forEach((t, k) => {
     t.addEventListener("click", () => go(k));
@@ -435,7 +505,6 @@ addEventListener("load", () => hasGsap && ScrollTrigger.refresh());
     pauseBtn.setAttribute("aria-label", userPaused ? "Play the slides" : "Pause the slides");
     setPaused();
   });
-  const copy = document.querySelector(".hero__copy");
   copy.addEventListener("pointerenter", () => { hover = true; setPaused(); });
   copy.addEventListener("pointerleave", () => { hover = false; setPaused(); });
   addEventListener("scroll", () => { const a = scrollY > innerHeight * .4; if (a !== away) { away = a; setPaused(); } }, { passive: true });

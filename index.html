@@ -61,6 +61,42 @@
     <div class="hero__pin">
       <canvas class="hero__gl" aria-hidden="true"></canvas>
       <div class="hero__vignette" aria-hidden="true"></div>
+      <div class="hvis" aria-hidden="true">
+        <!-- slide 2 · team reviews: real rows of the review queue fan in, the merge box behind them -->
+        <div class="hv hv--fan" data-v="1">
+          <figure class="fan__merge"><img src="assets/real/merge.webp" alt="" width="1440" height="1240"></figure>
+          <figure class="fan__row" style="--i:0"><img src="assets/real/row1.webp" alt="" width="1180" height="124"></figure>
+          <figure class="fan__row" style="--i:1"><img src="assets/real/row2.webp" alt="" width="1180" height="124"></figure>
+          <figure class="fan__row" style="--i:2"><img src="assets/real/row3.webp" alt="" width="1180" height="124"></figure>
+          <span class="fan__chip fan__chip--a">Requested from you</span>
+          <span class="fan__chip fan__chip--b">1 unresolved conversation</span>
+        </div>
+        <!-- slide 3 · auto review: pull requests flow through the lanes -->
+        <div class="hv hv--lanes" data-v="2">
+          <div class="lanes">
+            <div class="lane"><b>Up next</b><div class="lane__body" data-lane="next"></div></div>
+            <div class="lane lane--live"><b><i class="spin"></i>Reviewing now</b><div class="lane__body" data-lane="live"></div></div>
+            <div class="lane"><b>Finished</b><div class="lane__body" data-lane="done"></div></div>
+          </div>
+          <p class="lanes__foot">Claude Code · Sonnet · read-only · 3 at a time · 7 of 20 today</p>
+        </div>
+        <!-- slide 4 · bubbles on the screen's edge -->
+        <div class="hv hv--bubbles" data-v="3">
+          <div class="bub-col">
+            <span class="bub bub--fire" style="--i:0"><em>DI</em></span>
+            <span class="bub bub--new" style="--i:1"><em>CA</em><i class="dot"></i></span>
+            <span class="bub" style="--i:2"><em>BR</em></span>
+            <span class="bub bub--mine" style="--i:3"><em>ME</em></span>
+            <span class="bub" style="--i:4"><em>AN</em></span>
+          </div>
+          <div class="bub-card">
+            <div class="bub-card__head"><span class="av">CA</span><div><b>carla</b><small>globex/mobile #7 · Dark mode for settings</small></div></div>
+            <p>&ldquo;Can we read these colours from the theme instead of hard-coding them?&rdquo;</p>
+            <div class="bub-card__reply">Good call, moving them to <code>Theme.swift</code>.</div>
+            <div class="bub-card__btns"><span>Reply</span><span class="ghost">Resolve</span></div>
+          </div>
+        </div>
+      </div>
       <div class="hero__copy wrap">
         <a class="oss" href="https://github.com/CodeCompassApp/code-compass" data-in>
           <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -74,7 +110,7 @@
               <h1 class="hs__title" id="hero-h"><span class="line"><span>Every coding agent.</span></span><span class="line"><span class="grad">One native Mac app.</span></span></h1>
               <p class="hero__lead">Threads, worktrees and automations for Claude Code, Codex and OpenRouter, side by side on your own projects.</p>
             </div>
-            <div class="hs" data-tone="1" role="group" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true">
+            <div class="hs" data-tone="1" data-pos="right" role="group" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true">
               <p class="hs__kicker">For teams that review closely</p>
               <h2 class="hs__title"><span class="line"><span>Pull requests,</span></span><span class="line"><span class="grad grad--sky">reviewed properly.</span></span></h2>
               <p class="hero__lead">Your review queue sorted by who asked whom, every check, comment and branch rule on one page, and nothing posted until you click.</p>
