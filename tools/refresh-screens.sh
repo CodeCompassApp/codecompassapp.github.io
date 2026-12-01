@@ -45,6 +45,7 @@ window board       reviews-board          1280
 window mine        list-mine-comments     1280
 window list        list-to-review         1280
 window queue       review-board           1520
+window road        mine-board             1640
 
 # Rows of the To review list for the hero's 3D fan: the title and status part of each row. The list is grouped
 # (Up next · Review posted …), so the rows' tops are measured on the render (2x pixels), not computed: re-measure
