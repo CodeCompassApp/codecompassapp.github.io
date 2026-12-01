@@ -426,7 +426,7 @@ const heroVisuals = (function () {
     ["Ledger migration PAY-123", "acme/api #405"], ["Bump the SDK to 7.12", "acme/web #91"], ["Retry settle jobs", "acme/api #398"],
     ["New region for EU traffic", "acme/infra #52"], ["Release notes 2.4", "globex/docs #19"],
   ];
-  const results = ['<em class="find">2 findings · drafts</em>', '<em class="ok">Clean</em>', '<em class="find">1 finding · draft</em>', '<em class="ok">Clean</em>'];
+  const results = ['<em class="find">2 findings · to post</em>', '<em class="ok">Clean</em>', '<em class="find">1 finding · to post</em>', '<em class="ok">Clean</em>'];
   let n = 0, r = 0, timer = 0, bubTimer = 0;
   const card = (state) => {
     const [t, sub] = pool[n++ % pool.length];
