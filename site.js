@@ -362,6 +362,9 @@ if (hasGsap && !reduce) {
   gsap.from("[data-callout]", { opacity: 0, y: 24, scale: .94, duration: .7, ease: "expo.out", stagger: .14,
     scrollTrigger: { trigger: ".reviews__stage", start: "top 35%", once: true } });
 
+  // the review board comes flat as it scrolls in
+  gsap.fromTo("[data-queue]", { rotateX: 24, scale: .92, y: 60, transformPerspective: 1800 }, { rotateX: 0, scale: 1, y: 0, ease: "none",
+    scrollTrigger: { trigger: ".queue", start: "top 90%", end: "top 25%", scrub: 1 } });
   // the two windows under the pull request page lift into place, one after the other
   gsap.from("[data-duo]", { y: 60, rotateX: 14, opacity: 0, duration: 1, ease: "expo.out", stagger: .15,
     scrollTrigger: { trigger: ".duo", start: "top 80%", once: true } });

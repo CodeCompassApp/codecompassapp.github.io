@@ -484,3 +484,8 @@ p { margin: 0; }
 .duo__item p { color: var(--muted); font-size: 16px; margin-bottom: 22px; max-width: 52ch; }
 .duo .window { perspective: 1400px; }
 @media (max-width: 820px) { .duo { grid-template-columns: 1fr; gap: 56px; } }
+.queue { margin-top: 120px; }
+.queue__head { display: grid; grid-template-columns: 5fr 6fr; gap: 48px; align-items: end; margin-bottom: 32px; }
+.queue__head h3 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -.03em; line-height: 1.05; }
+.queue__head p { color: var(--muted); font-size: 18px; }
+@media (max-width: 820px) { .queue__head { grid-template-columns: 1fr; gap: 12px; } }

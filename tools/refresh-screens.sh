@@ -44,11 +44,15 @@ window pr          pr-page-review         2000
 window board       reviews-board          1280
 window mine        list-mine-comments     1280
 window list        list-to-review         1280
+window queue       review-board           1520
 
-# Rows of the To review list for the hero's 3D fan: the title and status part of each row.
+# Rows of the To review list for the hero's 3D fan: the title and status part of each row. The list is grouped
+# (Up next · Review posted …), so the rows' tops are measured on the render (2x pixels), not computed: re-measure
+# them when the list's layout changes (header rows sit between groups).
+ROWS=(347 470 651)
 snap list-to-review
 for i in 1 2 3; do
-  y=$((292 + (i - 1) * 124))
+  y=${ROWS[$i]}
   magick "$TMP/list-to-review.png" -crop 1180x122+100+$y +repage "$TMP/row.png"
   cwebp -quiet -q 92 "$TMP/row.png" -o "$OUT/row$i.webp"
 done
