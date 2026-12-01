@@ -477,3 +477,10 @@ p { margin: 0; }
 
 @media (max-width: 1024px) { .hvis { display: none; } .hs[data-pos="right"], .hero__copy.is-right .hero__cta, .hero__copy.is-right .hcar__nav { justify-self: start; } }
 @media (prefers-reduced-motion: reduce) { .bub--new::before, .bub--new::after, .bub--fire::before, .spin, .lc .scan { animation: none; } }
+
+/* the two windows under the pull request page */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 110px; }
+.duo__item h3 { font-size: 24px; margin-bottom: 8px; }
+.duo__item p { color: var(--muted); font-size: 16px; margin-bottom: 22px; max-width: 52ch; }
+.duo .window { perspective: 1400px; }
+@media (max-width: 820px) { .duo { grid-template-columns: 1fr; gap: 56px; } }

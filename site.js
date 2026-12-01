@@ -362,6 +362,10 @@ if (hasGsap && !reduce) {
   gsap.from("[data-callout]", { opacity: 0, y: 24, scale: .94, duration: .7, ease: "expo.out", stagger: .14,
     scrollTrigger: { trigger: ".reviews__stage", start: "top 35%", once: true } });
 
+  // the two windows under the pull request page lift into place, one after the other
+  gsap.from("[data-duo]", { y: 60, rotateX: 14, opacity: 0, duration: 1, ease: "expo.out", stagger: .15,
+    scrollTrigger: { trigger: ".duo", start: "top 80%", once: true } });
+
   // headings rise out of a mask the first time they come into view
   gsap.utils.toArray(".reviews__head h2, .autopilot h2, .trust h2, .faq h2, .auto h2, .feats h2").forEach(h => {
     gsap.from(h, { y: 40, opacity: 0, duration: .9, ease: "expo.out", scrollTrigger: { trigger: h, start: "top 85%", once: true } });
