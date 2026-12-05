@@ -129,13 +129,14 @@ p { margin: 0; }
 @keyframes marquee { to { transform: translateX(calc(-50% - 7px)); } }
 
 /* AGENTS: one huge word at a time */
-.agents { height: 420vh; position: relative; }
+.agents { height: 500vh; position: relative; }
 .agents__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; align-items: center; }
 .agents__bg { position: absolute; inset: -20%; transition: background 600ms ease;
   background: radial-gradient(50% 50% at 50% 50%, rgba(255, 107, 90, .22), transparent 70%); }
 .agents[data-on="1"] .agents__bg { background: radial-gradient(50% 50% at 50% 50%, rgba(45, 212, 191, .24), transparent 70%); }
-.agents[data-on="2"] .agents__bg { background: radial-gradient(50% 50% at 50% 50%, rgba(56, 189, 248, .26), transparent 70%); }
-.agents[data-on="3"] .agents__bg { background: radial-gradient(50% 50% at 50% 50%, rgba(129, 140, 248, .22), transparent 70%); }
+.agents[data-on="2"] .agents__bg { background: radial-gradient(50% 50% at 50% 50%, rgba(66, 133, 244, .24), transparent 70%); }
+.agents[data-on="3"] .agents__bg { background: radial-gradient(50% 50% at 50% 50%, rgba(56, 189, 248, .26), transparent 70%); }
+.agents[data-on="4"] .agents__bg { background: radial-gradient(50% 50% at 50% 50%, rgba(129, 140, 248, .22), transparent 70%); }
 .agents__inner { position: relative; text-align: center; display: grid; justify-items: center; }
 .agents__words { position: relative; height: clamp(120px, 16vw, 230px); width: 100%; margin: 10px 0 36px; }
 .agent-word { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: clamp(16px, 2.4vw, 36px);
@@ -144,6 +145,7 @@ p { margin: 0; }
 .glyph-big { font: 500 .62em var(--mono); color: var(--teal); letter-spacing: -.02em; }
 .agent-word[data-color="coral"] span:last-child { background: linear-gradient(90deg, #FFB347, #FF6B5A, #F43F8E); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .agent-word[data-color="teal"] span:last-child { background: linear-gradient(90deg, #2DD4BF, #5EEAD4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.agent-word[data-color="gem"] span:last-child { background: linear-gradient(90deg, #4285F4, #8E75B2 55%, #D96570); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .agent-word[data-color="sky"] span:last-child { background: linear-gradient(90deg, #38BDF8, #818CF8); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .agents__sub { font-size: 20px; color: var(--muted); max-width: 62ch; line-height: 1.55; }
 

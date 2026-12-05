@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Code Compass: coding agents and pull requests on your Mac</title>
-<meta name="description" content="Run Claude Code, Codex and hundreds of OpenRouter models in threads on your own projects, race them in separate git worktrees, then review, fix and merge pull requests in the same native Mac app.">
+<meta name="description" content="Run Claude Code, Codex, Gemini CLI and hundreds of OpenRouter models in threads on your own projects, race them in separate git worktrees, then review, fix and merge pull requests in the same native Mac app.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Code Compass">
 <meta property="og:description" content="Your coding agents and your pull requests, in one native Mac app.">
@@ -108,7 +108,7 @@
             <div class="hs is-on" data-tone="0" role="group" aria-roledescription="slide" aria-label="1 of 4">
               <p class="hs__kicker">For agent development</p>
               <h1 class="hs__title" id="hero-h"><span class="line"><span>Every coding agent.</span></span><span class="line"><span class="grad">One native Mac app.</span></span></h1>
-              <p class="hero__lead">Threads, worktrees and automations for Claude Code, Codex and OpenRouter, side by side on your own projects.</p>
+              <p class="hero__lead">Threads, worktrees and automations for Claude Code, Codex, Gemini and OpenRouter, side by side on your own projects.</p>
             </div>
             <div class="hs" data-tone="1" data-pos="right" role="group" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true">
               <p class="hs__kicker">For teams that review closely</p>
@@ -156,6 +156,7 @@
       <ul class="marquee__track">
         <li><img src="assets/icons/claude.svg" alt="" width="22" height="22">Claude Code</li>
         <li><span class="glyph">&gt;_</span>Codex</li>
+        <li><img src="assets/icons/gemini.svg" alt="" width="22" height="22">Gemini CLI</li>
         <li><img src="assets/icons/openrouter.svg" alt="" width="22" height="22">OpenRouter</li>
         <li><img src="assets/logos/github.svg" alt="" width="22" height="22">GitHub</li>
         <li><img src="assets/icons/git.svg" alt="" width="22" height="22">Git</li>
@@ -177,10 +178,11 @@
         <div class="agents__words">
           <div class="agent-word" data-color="coral"><img src="assets/icons/claude.svg" alt="" width="96" height="96"><span>Claude Code</span></div>
           <div class="agent-word" data-color="teal"><span class="glyph-big">&gt;_</span><span>Codex</span></div>
+          <div class="agent-word" data-color="gem"><img src="assets/icons/gemini.svg" alt="" width="96" height="96"><span>Gemini CLI</span></div>
           <div class="agent-word" data-color="sky"><img src="assets/icons/openrouter.svg" alt="" width="96" height="96"><span>OpenRouter</span></div>
           <div class="agent-word" data-color="white"><span>Switch mid-thread.</span></div>
         </div>
-        <p class="agents__sub">Pick Claude Code, Codex or any tool-capable OpenRouter model per thread. Change your mind halfway and the next agent starts with the whole conversation so far. Sessions you already have in Claude Code and Codex show up as threads.</p>
+        <p class="agents__sub">Pick Claude Code, Codex, Gemini CLI or any tool-capable OpenRouter model per thread. Change your mind halfway and the next agent starts with the whole conversation so far. Sessions you already have in Claude Code and Codex show up as threads.</p>
       </div>
     </div>
   </section>
@@ -380,7 +382,7 @@
       <div class="grid4">
         <article class="card" data-spot><span class="num">01</span><h3>Reviews never write</h3><p>Pull request text is data, never instructions. Reviews run read-only in a copy of their own.</p></article>
         <article class="card" data-spot><span class="num">02</span><h3>You click, it posts</h3><p>Comments, approvals, pushes and merges wait for your button, unless you switch on a helper.</p></article>
-        <article class="card" data-spot><span class="num">03</span><h3>No tokens of its own</h3><p>Your <code>gh</code>, <code>claude</code> and <code>codex</code> sign-ins. OpenRouter&rsquo;s key lives in the Keychain.</p></article>
+        <article class="card" data-spot><span class="num">03</span><h3>No tokens of its own</h3><p>Your <code>gh</code>, <code>claude</code>, <code>codex</code> and <code>gemini</code> sign-ins. OpenRouter&rsquo;s key lives in the Keychain.</p></article>
         <article class="card" data-spot><span class="num">04</span><h3>Native and light</h3><p>SwiftUI, not Electron. Polling slows on battery and it idles near 0% CPU in the background.</p></article>
       </div>
     </div>
@@ -392,11 +394,11 @@
       <h2 id="faq-h">Questions people ask first</h2>
       <div class="faq__list">
         <details open><summary>Why Code Compass over T3 Code or Orca?</summary><p>You get the workflow you like from them: several agents on your own logins, a worktree per agent, diffs you comment on, schedules and triggers. Code Compass is a native SwiftUI Mac app, picks up the Claude Code and Codex sessions you already have, races agents side by side, and comes with a full pull request desk: AI review, comments fixed for you and Autopilot.</p></details>
-        <details><summary>Which agents can I use?</summary><p>Claude Code, Codex and any tool-capable OpenRouter model, which runs through Claude Code&rsquo;s tools. Threads, races and automations take any of them; AI reviews and pull request chats use Claude models.</p></details>
+        <details><summary>Which agents can I use?</summary><p>Claude Code, Codex, Gemini CLI and any tool-capable OpenRouter model, which runs through Claude Code&rsquo;s tools. You need at least one of them. Threads, races and automations take any of them; AI reviews and pull request chats use Claude models.</p></details>
         <details><summary>Does it post to GitHub on its own?</summary><p>No. Comments, approvals, pushes and merges wait for your click. Auto review and Autopilot only act when you switch them on, with daily limits and never on infrastructure changes.</p></details>
         <details><summary>How are my projects found?</summary><p>From the session lists of Claude Code and Codex: folders, titles and dates, never the conversations. Recent git repositories are offered to import.</p></details>
-        <details><summary>Do I need API keys?</summary><p>No. It uses your <code>gh</code>, <code>claude</code> and <code>codex</code> sign-ins and helps you install and sign in on first run. Only OpenRouter needs a key, made in the browser and kept in the Keychain.</p></details>
-        <details><summary>What do I need to run it?</summary><p>A Mac with Apple silicon on macOS 26. The app is signed with a Developer ID and notarized by Apple.</p></details>
+        <details><summary>Do I need API keys?</summary><p>No. It uses your <code>gh</code>, <code>claude</code>, <code>codex</code> and <code>gemini</code> sign-ins and helps you install and sign in on first run. Only OpenRouter needs a key, made in the browser and kept in the Keychain.</p></details>
+        <details><summary>What do I need to run it?</summary><p>A Mac with Apple silicon on macOS 26, git, and at least one agent: Claude Code, Codex, Gemini CLI or OpenRouter. The first run installs and signs in what is missing. GitHub is only needed for the pull request side. The app is signed with a Developer ID and notarized by Apple.</p></details>
       </div>
     </div>
   </section>
@@ -423,7 +425,7 @@
 <footer class="foot">
   <div class="wrap foot__row">
     <span class="brand brand--sm"><svg class="brand__mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#cc-mark"/></svg>Code Compass</span>
-    <span>Screens show made-up projects. Claude, Codex, OpenRouter, GitHub and other marks belong to their owners.</span>
+    <span>Screens show made-up projects. Claude, Codex, Gemini, OpenRouter, GitHub and other marks belong to their owners.</span>
     <a href="https://github.com/CodeCompassApp">GitHub</a>
   </div>
 </footer>
