@@ -89,7 +89,7 @@ const heroState = { p: 0, tone: 0 };
     vertexShader: `varying vec3 vN; varying vec3 vP; varying vec3 vV;
       void main(){ vP = position; vN = normalize(normalMatrix * normal);
         vec4 mv = modelViewMatrix * vec4(position,1.); vV = -mv.xyz; gl_Position = projectionMatrix * mv; }`,
-    fragmentShader: `varying vec3 vN; varying vec3 vP; varying vec3 vV; uniform float uI; ${gradGLSL}
+    fragmentShader: `varying vec3 vN; varying vec3 vP; varying vec3 vV; uniform float uI; uniform float uDim; ${gradGLSL}
       void main(){ float d = abs(dot(normalize(vN), normalize(vV)));
         gl_FragColor = vec4(grad(atan(vP.x, vP.y)/6.28318) * pow(d, 2.2) * uI * uDim, 1.); }`,
     uniforms: { uI: { value: 0.55 }, uDim: dim },
@@ -145,12 +145,13 @@ const heroState = { p: 0, tone: 0 };
   const coreGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x2dd4bf, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: .22 }));
   coreGlow.scale.set(14, 14, 1); coreGlow.position.z = -2;
   mark.add(coreGlow);
-  // each hero slide tints the light around the mark and turns it a little (agents · teams · auto review · bubbles)
+  // each hero slide tints the light around the mark and turns it a little (agents · teams · auto review · bubbles · phone)
   const tones = [
     { core: 0x2dd4bf, star: 0xff7a55, turn: 0, fog: .028, away: 0 },
     { core: 0x38bdf8, star: 0x818cf8, turn: .55, fog: .13, away: 1 },
     { core: 0xffb347, star: 0xff6b5a, turn: -.5, fog: .13, away: 1 },
     { core: 0xf43f8e, star: 0xffb347, turn: .95, fog: .13, away: 1 },
+    { core: 0x2dd4bf, star: 0x38bdf8, turn: -.85, fog: .13, away: 1 },
   ].map(t => ({ ...t, core: new THREE.Color(t.core), star: new THREE.Color(t.star) }));
   let turn = 0, away = 0;
 
@@ -237,11 +238,12 @@ const heroState = { p: 0, tone: 0 };
     star.rotation.z = (1 - intro.star) * -1.6 + Math.sin(t * .6) * .08;
     starGlow.material.opacity = .65 + Math.sin(t * 2.2) * .15;
     const tone = tones[heroState.tone] || tones[0];
-    coreGlow.material.color.lerp(tone.core, .035); starGlow.material.color.lerp(tone.star, .035);
+    const k = reduce ? 1 : .035; // with reduced motion a slide change snaps instead of drifting
+    coreGlow.material.color.lerp(tone.core, k); starGlow.material.color.lerp(tone.star, k);
     coreGlow.material.opacity = .26;
-    turn += (tone.turn - turn) * .03;
-    away += (tone.away - away) * .035;
-    scene.fog.density += (tone.fog - scene.fog.density) * .035;
+    turn += (tone.turn - turn) * (reduce ? 1 : .03);
+    away += (tone.away - away) * k;
+    scene.fog.density += (tone.fog - scene.fog.density) * k;
 
     mark.rotation.y = cur.x * .55 + Math.sin(t * .35) * .12 + p * 1.1 + turn;
     mark.rotation.x = cur.y * .35 + Math.cos(t * .3) * .05;
@@ -278,8 +280,9 @@ const heroState = { p: 0, tone: 0 };
   const go = () => { cancelAnimationFrame(raf); if (visible && !reduce && !document.hidden) raf = requestAnimationFrame(frame); };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; go(); }).observe(canvas);
   document.addEventListener("visibilitychange", go);
-  if (reduce) { // one still frame, finished
+  if (reduce) { // one still frame, finished; redrawn once when the slide changes
     intro.draw = 1; intro.star = 1; frame();
+    heroState.redraw = () => requestAnimationFrame(frame);
   }
 })();
 
@@ -355,6 +358,10 @@ if (hasGsap && !reduce) {
   // feature cards: one quick rise per row the first time they are seen
   gsap.from(".feats__grid .card", { y: 40, opacity: 0, duration: .7, ease: "expo.out", stagger: { each: .05 },
     scrollTrigger: { trigger: ".feats__grid", start: "top 80%", once: true } });
+
+  // phone security cards: one quick rise the first time they are seen
+  gsap.from(".psec .card", { y: 30, opacity: 0, duration: .7, ease: "expo.out", stagger: { each: .05 },
+    scrollTrigger: { trigger: ".psec__grid", start: "top 85%", once: true } });
 
   // reviews: the PR window comes flat, then the callouts land
   gsap.fromTo("[data-tilt]", { rotateX: 30, scale: .9, y: 60 }, { rotateX: 0, scale: 1, y: 0, ease: "none",
@@ -459,14 +466,42 @@ const heroVisuals = (function () {
       el.animate([{ transform: from, opacity: a ? 1 : 0 }, { transform: "none", opacity: 1 }], { duration: 700, easing: "cubic-bezier(.23,1,.32,1)" });
     }
   }
+  // the phone: a notification slides in, then review cards are kept or skipped one by one
+  const note = document.querySelector(".hp__note"), cards = [...document.querySelectorAll(".hpc")], kept = document.querySelector("[data-kept]");
+  const notes = [
+    ["Claude Code is available again", "Its usage limit reset. Your threads can go on."],
+    ["Review ready · acme/api #412", "3 findings to keep or skip."],
+    ["A thread needs you", "Codex asks: keep the old cache key?"],
+  ];
+  let nk = 0, swipes = 0, keptN = 0, phoneTimer = 0, noteTimer = 0;
+  function setNote(i) { note.querySelector("[data-note-t]").textContent = notes[i][0]; note.querySelector("[data-note-s]").textContent = notes[i][1]; }
+  function phoneReset() {
+    nk = 0; swipes = 0; keptN = 0; kept.textContent = "Post 0 to GitHub"; setNote(0);
+    cards.forEach((c, i) => { c.classList.remove("out", "out--l"); c.style.setProperty("--p", i); });
+  }
+  function swipe() {
+    const top = cards.find(c => c.style.getPropertyValue("--p").trim() === "0");
+    const keep = swipes++ % 3 !== 1;
+    if (keep) kept.textContent = "Post " + ++keptN + " to GitHub";
+    top.classList.add("out"); top.classList.toggle("out--l", !keep);
+    cards.forEach(c => { if (c !== top) c.style.setProperty("--p", +c.style.getPropertyValue("--p") - 1); });
+    setTimeout(() => { top.classList.add("reset"); top.classList.remove("out", "out--l"); top.style.setProperty("--p", 2); void top.offsetWidth; top.classList.remove("reset"); }, 620);
+    if (swipes % 2 === 0) { // the next notification
+      note.classList.remove("in");
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => { nk = (nk + 1) % notes.length; setNote(nk); note.classList.add("in"); }, 650);
+    }
+  }
   const bubs = [...document.querySelectorAll(".bub")]; let b = 0;
   function hop() { const el = bubs[b++ % bubs.length]; el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); }
   return {
     show(i) {
-      clearInterval(timer); clearInterval(bubTimer);
-      if (reduce) { if (i === 2) reset(); return; }
+      clearInterval(timer); clearInterval(bubTimer); clearInterval(phoneTimer); clearTimeout(noteTimer);
+      if (i !== 4) note.classList.remove("in");
+      if (reduce) { if (i === 2) reset(); if (i === 4) { phoneReset(); note.classList.add("in"); } return; }
       if (i === 2) { reset(); timer = setInterval(step, 2000); }
       if (i === 3) { bubTimer = setInterval(hop, 1500); }
+      if (i === 4) { phoneReset(); noteTimer = setTimeout(() => note.classList.add("in"), 900); phoneTimer = setInterval(swipe, 2200); }
     },
   };
 })();
@@ -494,6 +529,7 @@ const heroVisuals = (function () {
     void tabs[cur].offsetWidth; // restart the progress bar
     tabs[cur].classList.add("is-on"); tabs[cur].setAttribute("aria-selected", "true");
     heroState.tone = +slides[cur].dataset.tone;
+    if (heroState.redraw) heroState.redraw();
     document.querySelectorAll(".hv").forEach(v => v.classList.toggle("is-on", +v.dataset.v === cur));
     const right = slides[cur].dataset.pos === "right";
     if (right !== copy.classList.contains("is-right")) {
