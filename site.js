@@ -328,7 +328,7 @@ if (hasGsap && !reduce) {
       .from(".race__lane--1", { x: 80, opacity: 0, duration: .5, ease: "power3.out" }, 1.9)
       .from(".race__lane--2", { x: 80, opacity: 0, duration: .5, ease: "power3.out" }, 2.15)
       .from(".race__lane--3", { x: 80, opacity: 0, duration: .5, ease: "power3.out" }, 2.4)
-      .from(".race__facts p", { y: 30, opacity: 0, stagger: .15, duration: .5 }, 2.6)
+      .from(".race__note", { y: 30, opacity: 0, duration: .5 }, 2.6)
       .to({}, { duration: .5 });
 
     // workspace: real windows slide past
@@ -353,33 +353,8 @@ if (hasGsap && !reduce) {
     scrollTrigger: { trigger: ".flow", start: "top 70%", end: "bottom 55%", scrub: .6 } });
   steps.forEach((st, i) => gsap.from(st, { opacity: .15, x: 40, filter: "blur(6px)", ease: "power3.out",
     scrollTrigger: { trigger: st, start: "top 82%", end: "top 58%", scrub: .5 } }));
-  gsap.fromTo("[data-rise]", { rotateX: 26, scale: .9, y: 60 }, { rotateX: 0, scale: 1, y: 0, ease: "none",
-    scrollTrigger: { trigger: ".auto__shot", start: "top 95%", end: "top 30%", scrub: 1 } });
-  // feature cards: one quick rise per row the first time they are seen
-  gsap.from(".feats__grid .card", { y: 40, opacity: 0, duration: .7, ease: "expo.out", stagger: { each: .05 },
-    scrollTrigger: { trigger: ".feats__grid", start: "top 80%", once: true } });
+  // the rest of the page's scenes live in scenes.js
 
-  // phone security cards: one quick rise the first time they are seen
-  gsap.from(".psec .card", { y: 30, opacity: 0, duration: .7, ease: "expo.out", stagger: { each: .05 },
-    scrollTrigger: { trigger: ".psec__grid", start: "top 85%", once: true } });
-
-  // reviews: the PR window comes flat, then the callouts land
-  gsap.fromTo("[data-tilt]", { rotateX: 30, scale: .9, y: 60 }, { rotateX: 0, scale: 1, y: 0, ease: "none",
-    scrollTrigger: { trigger: ".reviews__stage", start: "top 95%", end: "top 25%", scrub: 1 } });
-  gsap.from("[data-callout]", { opacity: 0, y: 24, scale: .94, duration: .7, ease: "expo.out", stagger: .14,
-    scrollTrigger: { trigger: ".reviews__stage", start: "top 35%", once: true } });
-
-  // the review board comes flat as it scrolls in
-  gsap.utils.toArray("[data-queue]").forEach(el => gsap.fromTo(el, { rotateX: 24, scale: .92, y: 60, transformPerspective: 1800 }, { rotateX: 0, scale: 1, y: 0, ease: "none",
-    scrollTrigger: { trigger: el.closest(".queue"), start: "top 90%", end: "top 25%", scrub: 1 } }));
-  // the two windows under the pull request page lift into place, one after the other
-  gsap.from("[data-duo]", { y: 60, rotateX: 14, opacity: 0, duration: 1, ease: "expo.out", stagger: .15,
-    scrollTrigger: { trigger: ".duo", start: "top 80%", once: true } });
-
-  // headings rise out of a mask the first time they come into view
-  gsap.utils.toArray(".reviews__head h2, .autopilot h2, .trust h2, .faq h2, .auto h2, .feats h2").forEach(h => {
-    gsap.from(h, { y: 40, opacity: 0, duration: .9, ease: "expo.out", scrollTrigger: { trigger: h, start: "top 85%", once: true } });
-  });
 }
 
 /* ---------- Autopilot levels ---------- */

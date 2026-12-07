@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Code Compass Guide</title>
+<meta name="description" content="How Code Compass works: agents, threads and worktrees, automations, pull requests, Autopilot, the phone app, privacy rules, requirements and answers to common questions.">
+<link rel="canonical" href="https://codecompassapp.github.io/guide.html">
+<meta name="theme-color" content="#05070D">
+<link rel="icon" href="assets/brand/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body class="guide-page">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="cc-tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F2A44"/><stop offset=".5" stop-color="#0B1530"/><stop offset="1" stop-color="#1E1B4B"/></linearGradient>
+    <radialGradient id="cc-glow" cx="0" cy="0" r="1"><stop offset="0" stop-color="#14B8A6" stop-opacity=".35"/><stop offset="1" stop-color="#14B8A6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cc-ring" x1=".75" y1=".05" x2=".2" y2=".95"><stop offset="0" stop-color="#2DD4BF"/><stop offset=".45" stop-color="#38BDF8"/><stop offset="1" stop-color="#818CF8"/></linearGradient>
+    <linearGradient id="cc-star" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB347"/><stop offset=".5" stop-color="#FF6B5A"/><stop offset="1" stop-color="#F43F8E"/></linearGradient>
+    <symbol id="cc-mark" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="22.4" fill="url(#cc-tile)"/>
+      <rect width="100" height="100" rx="22.4" fill="url(#cc-glow)"/>
+      <path d="M76.74 55.76 A27 27 0 1 1 60.11 26.97" fill="none" stroke="url(#cc-ring)" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="23" cy="52" r="3.55" fill="#0B1530" stroke="#fff" stroke-width="2.4"/>
+      <circle cx="39.89" cy="77.03" r="3.55" fill="#0B1530" stroke="#fff" stroke-width="2.4"/>
+      <path d="M91.26 18.74Q75 35 82.78 42.78Q75 35 64.39 45.61Q75 35 67.22 27.22Q75 35 91.26 18.74Z" fill="url(#cc-star)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav__row">
+    <a class="brand" href="./" aria-label="Code Compass home"><svg class="brand__mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#cc-mark"/></svg>Code Compass</a>
+    <nav class="nav__links" aria-label="Site">
+      <a href="./">Overview</a>
+      <a href="guide.html" aria-current="page">Guide</a>
+      <a href="https://github.com/CodeCompassApp/code-compass">GitHub</a>
+    </nav>
+    <a class="btn btn--primary btn--sm" href="https://github.com/CodeCompassApp/releases/releases/latest/download/Code-Compass.dmg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download for Mac</a>
+  </div>
+</header>
+
+<main class="guide wrap" id="top">
+  <header class="guide__hero">
+    <p class="kicker">Guide</p>
+    <h1>How Code Compass works.</h1>
+    <p class="lede">The details behind the overview: what each part does, what it never does without you, and what you need to run it.</p>
+  </header>
+
+  <div class="guide__body">
+    <nav class="toc" aria-label="On this page">
+      <p class="toc__title">On this page</p>
+      <ol>
+        <li><a href="#start">Getting started</a></li>
+        <li><a href="#agents">Agents</a></li>
+        <li><a href="#threads">Threads and the workspace</a></li>
+        <li><a href="#races">Own copies and races</a></li>
+        <li><a href="#automations">Automations</a></li>
+        <li><a href="#pull-requests">Pull requests</a></li>
+        <li><a href="#autopilot">Autopilot</a></li>
+        <li><a href="#workspaces">Workspaces</a></li>
+        <li><a href="#phone">On your phone</a></li>
+        <li><a href="#privacy">Rules and privacy</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ol>
+    </nav>
+
+    <div class="doc">
+
+      <section id="start" aria-labelledby="start-h">
+        <h2 id="start-h">Getting started</h2>
+        <dl class="facts">
+          <div><dt>Mac</dt><dd>Apple silicon, macOS 26.</dd></div>
+          <div><dt>Needed</dt><dd>git and at least one agent: Claude Code, Codex, Gemini CLI or OpenRouter.</dd></div>
+          <div><dt>Optional</dt><dd>GitHub, through your <code>gh</code> sign-in. It switches the pull request side on.</dd></div>
+          <div><dt>Signed</dt><dd>Developer ID, notarized by Apple. Updates install from inside the app, after your click.</dd></div>
+        </dl>
+        <p>The first run installs and signs in what is missing, in the background, with no Terminal window. Then it offers a short tour of the real screens on made-up data. You can replay it any time from Help.</p>
+      </section>
+
+      <section id="agents" aria-labelledby="agents-h">
+        <h2 id="agents-h">Agents</h2>
+        <p>Pick Claude Code, Codex, Gemini CLI or any tool-capable OpenRouter model for each thread. OpenRouter models run through Claude Code&rsquo;s tools, so they get the same skills, sandbox and sessions.</p>
+        <ul class="list">
+          <li><b>Switch mid-thread.</b> The next agent starts with the conversation so far, and every earlier session stays in the history.</li>
+          <li><b>Your history, imported.</b> Projects and sessions from Claude Code and Codex appear as threads. Only folders, titles and dates are read, never the conversations. Opening a thread resumes the agent&rsquo;s own session.</li>
+          <li><b>Shared memory.</b> ai-memory is set up for you, so what Claude learns in a project, Codex recalls.</li>
+          <li><b>Usage and limits.</b> Each agent&rsquo;s rate limits and reset time. You get a nudge to switch when one runs out and a notification when it&rsquo;s back.</li>
+          <li><b>A daily AI budget.</b> Optional. Set dollars, tokens or both per day, and choose whether only automatic work stops or everything asks first.</li>
+        </ul>
+      </section>
+
+      <section id="threads" aria-labelledby="threads-h">
+        <h2 id="threads-h">Threads and the workspace</h2>
+        <figure class="shot"><img src="assets/real/thread.webp" alt="A thread with its side panel: terminal, changes, browser and So far" width="2048" height="1105" loading="lazy"></figure>
+        <ul class="list">
+          <li><b>Ask from home.</b> Pick a project, an agent, its effort and its access: read only, edit files or full access. Type <code>@</code> for files, <code>$</code> for skills, <code>/</code> for commands, and add attachments or dictate.</li>
+          <li><b>Terminal.</b> Your login shell under every thread, with 13 themes, and a Run button on shell blocks in answers. <kbd>⌘J</kbd>.</li>
+          <li><b>Changes.</b> A diff you comment on line by line. Your comments go to the agent as its next message. <kbd>⇧⌘D</kbd>.</li>
+          <li><b>Browser.</b> Localhost beside the chat. Send the page, its text and a screenshot to the agent.</li>
+          <li><b>So far.</b> A recap of a long thread&rsquo;s goals, written on your Mac by Apple Intelligence. Copy it for stand-up.</li>
+          <li><b>Thread to pull request.</b> Commit, push and open a draft from the Changes tab, after one confirmation.</li>
+          <li><b>Agents drive the app.</b> <code>codecompass://</code> links let an agent open a page or draft a new thread. Starting one needs your permission.</li>
+          <li><b>Keyboard first.</b> <kbd>⌘K</kbd> finds any thread, pull request or setting.</li>
+        </ul>
+      </section>
+
+      <section id="races" aria-labelledby="races-h">
+        <h2 id="races-h">Own copies and races</h2>
+        <p>Any thread can run in its own copy of the project. A race gives one task to several agents, each in its own copy, so you can keep the best result.</p>
+        <ul class="list">
+          <li><b>A git worktree each,</b> on its own <code>compass/</code> branch, kept outside your repository.</li>
+          <li><b>One at a time per repository,</b> so git never trips over its own locks.</li>
+          <li><b>Your setup script runs</b> in every new copy: <code>.codecompass/worktree-setup.sh</code>.</li>
+          <li><b>One shared memory.</b> Every copy files under the same ai-memory project as its checkout.</li>
+        </ul>
+      </section>
+
+      <section id="automations" aria-labelledby="auto-h">
+        <h2 id="auto-h">Automations</h2>
+        <p>A prompt becomes a thread that runs by itself. You can chain more prompts in the same thread, and add a step that stops and asks you.</p>
+        <dl class="facts">
+          <div><dt>Schedule</dt><dd>Every N minutes (5 or more), at a time on chosen weekdays, or once.</dd></div>
+          <div><dt>Pull request</dt><dd>Review requested · checks failed · new comments · ready to merge.</dd></div>
+          <div><dt>Webhook</dt><dd>A local address only: <code>POST 127.0.0.1:47821/hooks/…</code></dd></div>
+          <div><dt>Ask me</dt><dd>A step that waits for Continue or Stop, with a notification.</dd></div>
+        </dl>
+        <p class="note">Automations run only on your Mac while the app is open. A new trigger first remembers what is already there, so switching one on never fires for every open pull request.</p>
+      </section>
+
+      <section id="pull-requests" aria-labelledby="pr-h">
+        <h2 id="pr-h">Pull requests</h2>
+        <figure class="shot"><img src="assets/real/queue.webp" alt="To review as a board: Up next, To post, Review posted, Your turn" width="2048" height="1371" loading="lazy"></figure>
+        <ul class="list">
+          <li><b>The queue, sorted.</b> Requests to you first, then your teams. Show it as a board or a list, filter with <code>age&gt;3d</code>, star what matters, review a batch of 15 at once.</li>
+          <li><b>Keyboard triage.</b> <kbd>J</kbd>/<kbd>K</kbd> to move, <kbd>Space</kbd> for a quick look, <kbd>R</kbd> review, <kbd>A</kbd> approve, <kbd>S</kbd> skip.</li>
+          <li><b>Review with AI.</b> Claude Code reads the change in a read-only copy (Read, Grep and Glob only), with your team&rsquo;s past comments as context. Findings stay on your Mac as drafts to post.</li>
+          <li><b>Auto review.</b> Reviews new pull requests as they arrive, three at a time, within a daily cap you set. Every AI review shows on one board: up next, reviewing now, finished.</li>
+          <li><b>Your own pull requests</b> on a board along the road to merge: not ready yet, waiting on reviewers, your turn, ready to merge. Moving a card asks first.</li>
+          <li><b>Comments, fixed.</b> On your own pull request, AI fixes each reviewer comment in a private copy and drafts the reply. One confirmed click pushes and posts.</li>
+          <li><b>A trail of every push,</b> scored for intent match, drift, security and slop.</li>
+          <li><b>Edge bubbles.</b> Who is waiting on you, at the edge of your screen over any app. Hover to reply, click to approve or merge. Hidden while you share your screen.</li>
+          <li><b>New pull request.</b> Describe a change, or start from a GitHub issue, a Jira ticket or a Linear issue. Claude Code writes it on a private copy and opens a draft.</li>
+        </ul>
+      </section>
+
+      <section id="autopilot" aria-labelledby="ap-h">
+        <h2 id="ap-h">Autopilot</h2>
+        <p>Two switches for your own pull requests, for all of them or one at a time. Both are off until you turn them on, and each has rules you can tighten.</p>
+        <dl class="facts">
+          <div><dt>Fix for me</dt><dd>Keeps CI green by reading failing logs, never skipping or weakening a test, and stopping after three tries. Addresses new comments with a fix and a one-line reply. Pushes, replies and resolves within your line limits, from trusted reviewers only.</dd></div>
+          <div><dt>Merge when ready</dt><dd>Two approvals, green checks, and no infrastructure plan waiting.</dd></div>
+        </dl>
+      </section>
+
+      <section id="workspaces" aria-labelledby="ws-h">
+        <h2 id="ws-h">Workspaces</h2>
+        <p>Each GitHub organization you pick is a workspace, switched from a strip beside the sidebar (<kbd>⌃⌘1</kbd>–<kbd>9</kbd>). <b>All</b> shows everything together, with each pull request labelled and threads grouped by organization. A workspace only narrows what you see. Notifications and automations keep watching everything.</p>
+      </section>
+
+      <section id="phone" aria-labelledby="phone-h">
+        <h2 id="phone-h">On your phone</h2>
+        <p>Turn on remote access from the QR icon at the bottom of the sidebar, then scan the code. Your Mac serves the phone app itself through a private link. There is no account and nothing runs on our servers.</p>
+        <dl class="facts">
+          <div><dt>iPhone</dt><dd>Open it in Safari and add it to your Home Screen to get notifications.</dd></div>
+          <div><dt>Android</dt><dd>Chrome notifies you in the browser, or install it as an app.</dd></div>
+        </dl>
+        <ul class="list">
+          <li>AI review comments as a card deck with their code. Keep or skip, then post.</li>
+          <li>Reply to threads, start new ones, or stop one that went the wrong way.</li>
+          <li>Create and edit automations.</li>
+          <li>Notifications when a thread needs you, a review is ready, or an agent is available again.</li>
+        </ul>
+        <h3>Private by design</h3>
+        <ol class="rules">
+          <li><b>A code that works once.</b> The QR code works for one scan, within five minutes.</li>
+          <li><b>One phone at a time.</b> Pairing a new phone disconnects the old one.</li>
+          <li><b>Face ID or fingerprint.</b> A passkey or a device key that never leaves your phone.</li>
+          <li><b>A link you control.</b> 1 hour, 24 hours, 7 days or for good. Turn remote access off and it&rsquo;s gone at once. When your Mac restarts, scan once more.</li>
+          <li><b>Sealed notifications.</b> Encrypted by your Mac for your phone. Apple and Google deliver them but can&rsquo;t read them.</li>
+          <li><b>Limits on the phone.</b> It can&rsquo;t give an agent full access, and it only posts an AI review you confirm.</li>
+          <li><b>It cleans up.</b> Sessions end after 12 hours. A saved copy unseen for 30 days deletes itself.</li>
+        </ol>
+      </section>
+
+      <section id="privacy" aria-labelledby="privacy-h">
+        <h2 id="privacy-h">Rules and privacy</h2>
+        <ol class="rules">
+          <li><b>Reviews never write.</b> Pull request text is data, never instructions. Reviews run read-only in their own copy.</li>
+          <li><b>You click, it posts.</b> Comments, approvals, pushes and merges wait for your button, unless you switch on a helper. Never on infrastructure changes.</li>
+          <li><b>No tokens of its own.</b> It uses your <code>gh</code>, <code>claude</code>, <code>codex</code> and <code>gemini</code> sign-ins. Only OpenRouter needs a key, and it&rsquo;s kept in the Keychain.</li>
+          <li><b>Native and light.</b> SwiftUI, not Electron. Polling slows on battery, and the app idles near 0% CPU in the background.</li>
+          <li><b>Open source.</b> Apache 2.0, on <a class="link" href="https://github.com/CodeCompassApp/code-compass">GitHub</a>.</li>
+        </ol>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-h">
+        <h2 id="faq-h">Questions</h2>
+        <div class="faq__list">
+          <details><summary>Why Code Compass over T3 Code or Orca?</summary><p>You keep the workflow you like from them: several agents on your own logins, a worktree per agent, diffs you comment on, schedules and triggers. Code Compass is a native SwiftUI Mac app. It picks up the Claude Code and Codex sessions you already have, races agents side by side, and comes with a full pull request desk: AI review, comments fixed for you and Autopilot.</p></details>
+          <details><summary>Which agents can I use?</summary><p>Claude Code, Codex, Gemini CLI and any tool-capable OpenRouter model. You need at least one. Threads, races and automations work with any of them. AI reviews and pull request chats use Claude models.</p></details>
+          <details><summary>Does it post to GitHub on its own?</summary><p>No. Comments, approvals, pushes and merges wait for your click. Auto review and Autopilot act only when you switch them on, with daily limits, and never on infrastructure changes.</p></details>
+          <details><summary>How are my projects found?</summary><p>From the session lists of Claude Code and Codex: folders, titles and dates, never the conversations. Recent git repositories are offered to import. Nothing is added without you.</p></details>
+          <details><summary>Do I need API keys?</summary><p>No. It uses your <code>gh</code>, <code>claude</code>, <code>codex</code> and <code>gemini</code> sign-ins and helps you install and sign in on first run. Only OpenRouter needs a key. You make it in the browser and it&rsquo;s kept in the Keychain.</p></details>
+          <details><summary>Do I need GitHub?</summary><p>Only for the pull request side. Threads, races and automations on your own projects need git and one agent.</p></details>
+          <details><summary>Can I use it from my phone?</summary><p>Yes, on iPhone and Android. See <a class="link" href="#phone">On your phone</a>.</p></details>
+          <details><summary>How do updates work?</summary><p>The app checks for a new release twice a day and shows it in Settings and on the sidebar. Nothing is downloaded until you click Update. Each update is checked against its checksum, its signature and our team before it&rsquo;s installed.</p></details>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<section class="cta cta--guide" aria-labelledby="cta-h">
+  <div class="wrap cta__inner">
+    <h2 id="cta-h">Ready when you are.</h2>
+    <a class="btn btn--primary btn--lg" href="https://github.com/CodeCompassApp/releases/releases/latest/download/Code-Compass.dmg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download for Mac</a>
+    <a class="link" href="https://github.com/CodeCompassApp/releases/releases">All releases</a>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot__row">
+    <span class="brand brand--sm"><svg class="brand__mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#cc-mark"/></svg>Code Compass</span>
+    <span>Screens show made-up projects. Claude, Codex, Gemini, OpenRouter, GitHub and other marks belong to their owners.</span>
+    <a href="https://github.com/CodeCompassApp">GitHub</a>
+  </div>
+</footer>
+
+<script>
+// Highlights the section you're reading in the table of contents.
+(() => {
+  const links = new Map([...document.querySelectorAll('.toc a')].map(a => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) {
+      links.forEach(a => a.removeAttribute('aria-current'));
+      links.get(e.target.id)?.setAttribute('aria-current', 'true');
+    }
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('.doc > section').forEach(s => io.observe(s));
+})();
+</script>
+</body>
+</html>

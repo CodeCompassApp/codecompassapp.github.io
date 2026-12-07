@@ -1,0 +1,67 @@
+/* The guide: the details, kept off the home page. Reads site.css for tokens, nav, buttons, FAQ and footer. */
+.guide-page { background: var(--bg); }
+.guide { padding-top: calc(var(--nav-h) + 96px); }
+.nav__links a[aria-current="page"] { color: var(--text); }
+
+.guide__hero { max-width: 760px; margin-bottom: 88px; }
+.guide__hero h1 { font-size: clamp(44px, 6vw, 80px); line-height: 1; letter-spacing: -.04em; margin-bottom: 24px; }
+
+.guide__body { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 80px; align-items: start; }
+
+.toc { position: sticky; top: calc(var(--nav-h) + 40px); }
+.toc__title { font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--dim); margin-bottom: 18px; }
+.toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+.toc a { display: block; padding: 7px 0 7px 16px; margin-left: -1px; border-left: 1px solid transparent; font-size: 15px; color: var(--muted); transition: color 150ms ease, border-color 150ms ease; }
+.toc a:hover { color: var(--text); }
+.toc a[aria-current] { color: var(--text); border-left-color: var(--teal); }
+
+.doc { max-width: 760px; }
+.doc > section { padding: 0 0 72px; margin-bottom: 72px; border-bottom: 1px solid var(--line-2); scroll-margin-top: calc(var(--nav-h) + 32px); }
+.doc > section:last-child { border-bottom: 0; margin-bottom: 0; }
+.doc h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; margin-bottom: 24px; }
+.doc h3 { margin: 40px 0 16px; }
+.doc > section > p { color: var(--muted); font-size: 18px; line-height: 1.65; margin-bottom: 20px; max-width: 64ch; }
+.doc > section > p b { color: var(--text); font-weight: 500; }
+.doc .note { font-size: 15px; color: var(--dim); }
+
+.list { list-style: none; margin: 0 0 8px; padding: 0; }
+.list li { position: relative; padding: 14px 0 14px 22px; border-top: 1px solid var(--line-2); color: var(--muted); font-size: 16.5px; line-height: 1.6; }
+.list li:first-child { border-top: 0; }
+.list li::before { content: ""; position: absolute; left: 2px; top: 25px; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 10px rgba(45, 212, 191, .6); }
+.list b { color: var(--text); font-weight: 500; }
+
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 24px; }
+.facts > div { padding: 18px 20px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+.facts dt { font: 500 12px/1 var(--mono); letter-spacing: .04em; color: var(--teal); margin-bottom: 10px; }
+.facts dd { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.55; }
+
+.rules { list-style: none; counter-reset: r; margin: 0; padding: 0; }
+.rules li { counter-increment: r; display: grid; grid-template-columns: 44px 1fr; padding: 14px 0; border-top: 1px solid var(--line-2); color: var(--muted); font-size: 16.5px; line-height: 1.6; }
+.rules li:first-child { border-top: 0; }
+.rules li::before { content: counter(r, decimal-leading-zero); font: 500 13px/1.9 var(--mono); color: var(--teal); }
+.rules b { color: var(--text); font-weight: 500; }
+
+.shot { margin: 8px 0 28px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .9), 0 0 0 1px rgba(0, 0, 0, .4); }
+
+kbd { font: 500 .82em var(--mono); padding: .1em .42em; border-radius: 6px; border: 1px solid var(--line); border-bottom-width: 2px; background: rgba(244, 246, 251, .05); color: var(--text); white-space: nowrap; }
+
+.doc .faq__list summary { font-size: 19px; padding: 22px 0; }
+.doc .faq__list p { font-size: 16.5px; }
+
+.cta--guide { padding: 120px 0 140px; border-top: 1px solid var(--line-2); text-align: center; }
+.cta--guide .cta__inner { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.cta--guide h2 { font-size: clamp(36px, 4.4vw, 60px); }
+
+@media (max-width: 960px) {
+  .guide__body { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .toc { position: static; }
+  .toc ol { display: flex; flex-wrap: wrap; gap: 8px; border: 0; }
+  .toc a { padding: 6px 12px; margin: 0; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; }
+  .toc a[aria-current] { border-color: var(--teal); }
+}
+@media (max-width: 640px) {
+  .guide { padding-top: calc(var(--nav-h) + 56px); }
+  .guide__hero { margin-bottom: 56px; }
+  .facts { grid-template-columns: 1fr; }
+  .doc > section { padding-bottom: 56px; margin-bottom: 56px; }
+}
