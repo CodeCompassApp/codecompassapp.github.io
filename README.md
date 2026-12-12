@@ -1,6 +1,6 @@
-# codecompassapp.github.io
+# compass42app.github.io
 
-The website of [Code Compass](https://codecompassapp.github.io), a native Mac app for coding agents
+The website of [Compass 42](https://compass42app.github.io), a native Mac app for coding agents
 (Claude Code, Codex, OpenRouter) and pull requests.
 
 Static HTML, CSS and JavaScript, no build step. Served by GitHub Pages from `main`.

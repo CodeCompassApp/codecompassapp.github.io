@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Code Compass Guide</title>
-<meta name="description" content="How Code Compass works: agents, threads and worktrees, automations, pull requests, Autopilot, the phone app, privacy rules, requirements and answers to common questions.">
-<link rel="canonical" href="https://codecompassapp.github.io/guide.html">
+<title>Compass 42 Guide</title>
+<meta name="description" content="How Compass 42 works: agents, threads and worktrees, automations, pull requests, Autopilot, the phone app, privacy rules, requirements and answers to common questions.">
+<link rel="canonical" href="https://compass42app.github.io/guide.html">
 <meta name="theme-color" content="#05070D">
 <link rel="icon" href="assets/brand/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
@@ -29,6 +29,7 @@
       <path d="M76.74 55.76 A27 27 0 1 1 60.11 26.97" fill="none" stroke="url(#cc-ring)" stroke-width="12" stroke-linecap="round"/>
       <circle cx="23" cy="52" r="3.55" fill="#0B1530" stroke="#fff" stroke-width="2.4"/>
       <circle cx="39.89" cy="77.03" r="3.55" fill="#0B1530" stroke="#fff" stroke-width="2.4"/>
+      <path d="M46.00,59.00 L46.00,45.00 L39.00,55.00 L49.00,55.00 M52.20,48.40 Q52.20,45.00 56.30,45.00 Q60.40,45.00 60.40,48.60 Q60.40,51.40 57.00,54.30 L52.00,59.00 L61.00,59.00" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M91.26 18.74Q75 35 82.78 42.78Q75 35 64.39 45.61Q75 35 67.22 27.22Q75 35 91.26 18.74Z" fill="url(#cc-star)"/>
     </symbol>
   </defs>
@@ -36,20 +37,20 @@
 
 <header class="nav">
   <div class="wrap nav__row">
-    <a class="brand" href="./" aria-label="Code Compass home"><svg class="brand__mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#cc-mark"/></svg>Code Compass</a>
+    <a class="brand" href="./" aria-label="Compass 42 home"><svg class="brand__mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#cc-mark"/></svg>Compass 42</a>
     <nav class="nav__links" aria-label="Site">
       <a href="./">Overview</a>
       <a href="guide.html" aria-current="page">Guide</a>
-      <a href="https://github.com/CodeCompassApp/code-compass">GitHub</a>
+      <a href="https://github.com/Compass42App/compass-42">GitHub</a>
     </nav>
-    <a class="btn btn--primary btn--sm" href="https://github.com/CodeCompassApp/releases/releases/latest/download/Code-Compass.dmg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download for Mac</a>
+    <a class="btn btn--primary btn--sm" href="https://github.com/Compass42App/releases/releases/latest/download/Compass-42.dmg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download for Mac</a>
   </div>
 </header>
 
 <main class="guide wrap" id="top">
   <header class="guide__hero">
     <p class="kicker">Guide</p>
-    <h1>How Code Compass works.</h1>
+    <h1>How Compass 42 works.</h1>
     <p class="lede">The details behind the overview: what each part does, what it never does without you, and what you need to run it.</p>
   </header>
 
@@ -196,14 +197,14 @@
           <li><b>You click, it posts.</b> Comments, approvals, pushes and merges wait for your button, unless you switch on a helper. Never on infrastructure changes.</li>
           <li><b>No tokens of its own.</b> It uses your <code>gh</code>, <code>claude</code>, <code>codex</code> and <code>gemini</code> sign-ins. Only OpenRouter needs a key, and it&rsquo;s kept in the Keychain.</li>
           <li><b>Native and light.</b> SwiftUI, not Electron. Polling slows on battery, and the app idles near 0% CPU in the background.</li>
-          <li><b>Open source.</b> Apache 2.0, on <a class="link" href="https://github.com/CodeCompassApp/code-compass">GitHub</a>.</li>
+          <li><b>Open source.</b> Apache 2.0, on <a class="link" href="https://github.com/Compass42App/compass-42">GitHub</a>.</li>
         </ol>
       </section>
 
       <section id="faq" aria-labelledby="faq-h">
         <h2 id="faq-h">Questions</h2>
         <div class="faq__list">
-          <details><summary>Why Code Compass over T3 Code or Orca?</summary><p>You keep the workflow you like from them: several agents on your own logins, a worktree per agent, diffs you comment on, schedules and triggers. Code Compass is a native SwiftUI Mac app. It picks up the Claude Code and Codex sessions you already have, races agents side by side, and comes with a full pull request desk: AI review, comments fixed for you and Autopilot.</p></details>
+          <details><summary>Why Compass 42 over T3 Code or Orca?</summary><p>You keep the workflow you like from them: several agents on your own logins, a worktree per agent, diffs you comment on, schedules and triggers. Compass 42 is a native SwiftUI Mac app. It picks up the Claude Code and Codex sessions you already have, races agents side by side, and comes with a full pull request desk: AI review, comments fixed for you and Autopilot.</p></details>
           <details><summary>Which agents can I use?</summary><p>Claude Code, Codex, Gemini CLI and any tool-capable OpenRouter model. You need at least one. Threads, races and automations work with any of them. AI reviews and pull request chats use Claude models.</p></details>
           <details><summary>Does it post to GitHub on its own?</summary><p>No. Comments, approvals, pushes and merges wait for your click. Auto review and Autopilot act only when you switch them on, with daily limits, and never on infrastructure changes.</p></details>
           <details><summary>How are my projects found?</summary><p>From the session lists of Claude Code and Codex: folders, titles and dates, never the conversations. Recent git repositories are offered to import. Nothing is added without you.</p></details>
@@ -221,16 +222,16 @@
 <section class="cta cta--guide" aria-labelledby="cta-h">
   <div class="wrap cta__inner">
     <h2 id="cta-h">Ready when you are.</h2>
-    <a class="btn btn--primary btn--lg" href="https://github.com/CodeCompassApp/releases/releases/latest/download/Code-Compass.dmg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download for Mac</a>
-    <a class="link" href="https://github.com/CodeCompassApp/releases/releases">All releases</a>
+    <a class="btn btn--primary btn--lg" href="https://github.com/Compass42App/releases/releases/latest/download/Compass-42.dmg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download for Mac</a>
+    <a class="link" href="https://github.com/Compass42App/releases/releases">All releases</a>
   </div>
 </section>
 
 <footer class="foot">
   <div class="wrap foot__row">
-    <span class="brand brand--sm"><svg class="brand__mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#cc-mark"/></svg>Code Compass</span>
+    <span class="brand brand--sm"><svg class="brand__mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#cc-mark"/></svg>Compass 42</span>
     <span>Screens show made-up projects. Claude, Codex, Gemini, OpenRouter, GitHub and other marks belong to their owners.</span>
-    <a href="https://github.com/CodeCompassApp">GitHub</a>
+    <a href="https://github.com/Compass42App">GitHub</a>
   </div>
 </footer>
 

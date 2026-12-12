@@ -1,4 +1,4 @@
-// Code Compass site: the 3D mark in the hero, smooth scroll, and the scroll scenes.
+// Compass 42 site: the 3D mark in the hero, smooth scroll, and the scroll scenes.
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js";
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -108,6 +108,31 @@ const heroState = { p: 0, tone: 0 };
     nodes.add(g);
   }
   mark.add(nodes);
+
+  // the 42 at the C's heart: the same rounded strokes as the app's icon (BrandMark.swift `FortyTwo`), as white tubes
+  const k = 0.7 * R / 27, ftR = 1.7 * k; // smaller than the flat icon: the 3D ring is thinner
+  const P = (x, y) => new THREE.Vector3(x * k, -y * k, TUBE * 0.4);
+  const FT = [
+    [['M', -4, 7], ['L', -4, -7], ['L', -11, 3], ['L', -1, 3]],
+    [['M', 2.2, -3.6], ['Q', 2.2, -7, 6.3, -7], ['Q', 10.4, -7, 10.4, -3.4], ['Q', 10.4, -0.6, 7, 2.3], ['L', 2, 7], ['L', 11, 7]],
+  ];
+  const ftMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const fortyTwo = new THREE.Group();
+  for (const cmds of FT) {
+    const path = new THREE.CurvePath();
+    let cur = null;
+    const joints = [];
+    for (const c of cmds) {
+      if (c[0] === 'M') { cur = P(c[1], c[2]); joints.push(cur); continue; }
+      if (c[0] === 'L') { const n = P(c[1], c[2]); path.add(new THREE.LineCurve3(cur, n)); cur = n; joints.push(n); continue; }
+      const end = P(c[3], c[4]);
+      path.add(new THREE.QuadraticBezierCurve3(cur, P(c[1], c[2]), end)); cur = end; joints.push(end);
+    }
+    fortyTwo.add(new THREE.Mesh(new THREE.TubeGeometry(path, 160, ftR, 16, false), ftMat));
+    // round caps and corners
+    for (const j of joints) { const b = new THREE.Mesh(new THREE.SphereGeometry(ftR, 16, 12), ftMat); b.position.copy(j); fortyTwo.add(b); }
+  }
+  mark.add(fortyTwo);
 
   // the star: amber → coral → pink, with its own glow
   const S = 0.1;
@@ -381,7 +406,7 @@ addEventListener("load", () => hasGsap && ScrollTrigger.refresh());
   const badge = document.querySelector("[data-stars]");
   if (!badge) return;
   try {
-    const r = await fetch("https://api.github.com/repos/CodeCompassApp/code-compass", { headers: { Accept: "application/vnd.github+json" } });
+    const r = await fetch("https://api.github.com/repos/Compass42App/compass-42", { headers: { Accept: "application/vnd.github+json" } });
     if (!r.ok) return;
     const n = (await r.json()).stargazers_count;
     if (!(n >= MIN)) return;
