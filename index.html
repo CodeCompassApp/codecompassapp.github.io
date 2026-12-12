@@ -77,7 +77,7 @@
             <div class="lane lane--live"><b><i class="spin"></i>Reviewing now</b><div class="lane__body" data-lane="live"></div></div>
             <div class="lane"><b>Finished</b><div class="lane__body" data-lane="done"></div></div>
           </div>
-          <p class="lanes__foot">Claude Code · Sonnet · read-only · 3 at a time · 7 of 20 today</p>
+          <p class="lanes__foot">Claude Code · Sonnet · read-only · 5 at a time · 7 of 20 today</p>
         </div>
         <!-- slide 4 · bubbles on the screen's edge -->
         <div class="hv hv--bubbles" data-v="3">
@@ -350,10 +350,10 @@
       <p>Native SwiftUI. Not Electron.</p>
     </div>
     <div class="wrap stats__grid">
-      <div class="stat"><b data-count="4">4</b><span>agents, side by side</span></div>
-      <div class="stat"><b data-count="3">3</b><span>AI reviews at a time</span></div>
-      <div class="stat"><b data-count="0">0</b><span>posts without your click</span></div>
-      <div class="stat"><b data-count="0" data-suffix="%">0%</b><span>CPU when it waits in the background</span></div>
+      <div class="stat stat--word"><b>Together</b><span>several agents on one task, side by side</span></div>
+      <div class="stat stat--word"><b>Parallel</b><span>AI reviews run at the same time, as many as you choose</span></div>
+      <div class="stat stat--word"><b>Yours</b><span>nothing reaches GitHub unless you, or a switch you turned on, say so</span></div>
+      <div class="stat stat--word"><b>Quiet</b><span>idles near zero when it waits in the background</span></div>
     </div>
   </section>
 
@@ -365,18 +365,11 @@
     </div>
     <div class="wrap autopilot__grid">
       <div class="ap-left">
-        <div class="levels" role="radiogroup" aria-label="Autopilot level">
-          <button type="button" role="radio" aria-checked="false" data-level="0">Off</button>
-          <button type="button" role="radio" aria-checked="true" data-level="1">Fix for me</button>
-          <button type="button" role="radio" aria-checked="false" data-level="2">Autopilot</button>
-          <span class="levels__plate" aria-hidden="true"></span>
-        </div>
+        <p class="ap-note">Two switches, for one pull request or for all of yours. Each one shows up as an automation you can see and turn off.</p>
       </div>
       <div class="switches">
-        <div class="sw" data-on="1,2"><div><b>Keep CI green</b><span></span></div><i></i></div>
-        <div class="sw" data-on="1,2"><div><b>Address new comments</b><span></span></div><i></i></div>
-        <div class="sw" data-on="2"><div><b>Push, reply and resolve</b><span></span></div><i></i></div>
-        <div class="sw" data-on="2"><div><b>Merge when ready</b><span></span></div><i></i></div>
+        <button type="button" class="sw" role="switch" aria-checked="false"><div><b>Fix for me</b><span>Keeps checks green and answers review comments with a fix, a reply and a resolve, within your rules.</span></div><i></i></button>
+        <button type="button" class="sw" role="switch" aria-checked="false"><div><b>Merge when ready</b><span>Merges once it&rsquo;s approved and the checks are green. Never with an infrastructure plan waiting.</span></div><i></i></button>
       </div>
     </div>
   </section>

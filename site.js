@@ -357,20 +357,11 @@ if (hasGsap && !reduce) {
 
 }
 
-/* ---------- Autopilot levels ---------- */
-(function levels() {
-  const btns = [...document.querySelectorAll(".levels button")], plate = document.querySelector(".levels__plate");
-  const rows = [...document.querySelectorAll(".sw")];
-  function pick(level) {
-    btns.forEach(b => b.setAttribute("aria-checked", String(b.dataset.level === String(level))));
-    const b = btns[level]; plate.style.width = b.offsetWidth + "px"; plate.style.transform = `translateX(${b.offsetLeft}px)`;
-    rows.forEach((r, i) => setTimeout(() => r.classList.toggle("on", r.dataset.on.split(",").includes(String(level))), reduce ? 0 : i * 70));
-  }
-  btns.forEach(b => b.addEventListener("click", () => pick(+b.dataset.level)));
-  const init = () => pick(+btns.find(b => b.getAttribute("aria-checked") === "true").dataset.level);
-  document.fonts ? document.fonts.ready.then(init) : init();
-  addEventListener("resize", init);
-})();
+/* ---------- Autopilot: two switches you can flip ---------- */
+document.querySelectorAll(".switches .sw").forEach(b => b.addEventListener("click", () => {
+  const on = !b.classList.contains("on");
+  b.classList.toggle("on", on); b.setAttribute("aria-checked", String(on));
+}));
 
 /* ---------- cards: a light that follows the pointer ---------- */
 document.querySelectorAll("[data-spot]").forEach(c => c.addEventListener("pointermove", e => {

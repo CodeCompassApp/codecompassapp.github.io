@@ -129,3 +129,7 @@
 .phone--min .pframe--c { box-shadow: 0 40px 120px rgba(0,0,0,.7), 0 0 90px -20px rgba(45, 212, 191, .45); }
 .auto--min .auto__grid { display: flex; justify-content: center; }
 .auto--min .flow { width: min(560px, 100%); }
+
+/* Words instead of counts (2026-12-12: the numbers weren't true; reviews at a time is a setting now) */
+.stat.stat--word b { font-size: clamp(36px, 4.4vw, 64px); letter-spacing: -.035em; line-height: 1; }
+.stat.stat--word span { max-width: 22ch; }

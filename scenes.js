@@ -90,9 +90,9 @@ if (!hasGsap || reduce) {
 
   // autopilot: the switches flip on by themselves the first time you see them
   ScrollTrigger.create({ trigger: ".autopilot--min .switches", start: "top 75%", once: true, onEnter: () => {
-    const b = [...document.querySelectorAll(".autopilot--min .levels button")];
-    if (b.length < 3) return;
-    b[0].click(); setTimeout(() => b[1].click(), 700); setTimeout(() => b[2].click(), 1800);
+    // the two switches turn on one after the other
+    const sw = [...document.querySelectorAll(".autopilot--min .switches .sw")];
+    sw.forEach((b, i) => setTimeout(() => { if (!b.classList.contains("on")) b.click(); }, 500 + i * 900));
   } });
 
   // phones: three come out of one as you scroll
